@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>А. Акматов атындагы №9 мектеп</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           1. ӨЗГӨРМӨЛӨР ЖАНА БАЗАЛЫК СТИЛДЕР
+           ========================================= */
+        :root {
+            --primary-color: #004a99;
+            --accent-color: #ffcc00;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --section-bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --header-bg: #004a99;
+            --input-border: #dddddd;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --section-bg: #1e1e1e;
+            --card-bg: #252525;
+            --header-bg: #0b1426;
+            --input-border: #444444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--bg-color);
+            transition: 0.3s;
+        }
+
+        .container { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: auto; 
+            padding: 60px 0; 
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        /* =========================================
+           2. ХЕДЕР ЖАНА НАВИГАЦИЯ (АДАПТИВДҮҮ)
+           ========================================= */
+        header { 
+            background: var(--header-bg); 
+            color: #fff; 
+            padding: 15px 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0; 
+        }
+
+        .logo { font-size: 1.4rem; font-weight: bold; cursor: pointer; }
+
+        .nav-wrapper { display: flex; align-items: center; }
+
+        nav ul { display: flex; list-style: none; }
+
+        nav ul li { margin-left: 20px; }
+
+        nav ul li a { 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            transition: 0.3s; 
+        }
+
+        nav ul li a:hover { color: var(--accent-color); }
+
+        .theme-toggle {
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+
+        .menu-toggle { 
+            display: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            margin-left: 20px;
+        }
+
+        /* =========================================
+           3. ГЕРОЙ БӨЛҮМҮ
+           ========================================= */
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://eu2web.s3.amazonaws.com/media/tmb/2019/06/13/jetigen_school.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #fff; 
+            text-align: center; 
+            padding: 0 20px;
+        }
+
+        .hero h2 { font-size: clamp(1.8rem, 5vw, 3.5rem); margin-bottom: 20px; }
+        .hero p { font-size: clamp(1rem, 2vw, 1.2rem); margin-bottom: 30px; }
+
+        .btn { 
+            background: var(--accent-color); 
+            color: #333; 
+            padding: 12px 30px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4); }
+
+        /* =========================================
+           4. КОНТЕНТ ЖАНА СЕТКАЛАР
+           ========================================= */
+        .section-title { 
+            text-align: center; 
+            font-size: 2rem; 
+            margin-bottom: 40px; 
+            color: var(--primary-color); 
+        }
+        [data-theme="dark"] .section-title { color: #4da3ff; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            text-align: center; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card img { 
+            width: 100px; height: 100px; 
+            border-radius: 50%; 
+            margin-bottom: 20px; 
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        /* Форма адаптациясы */
+        .form-container { 
+            max-width: 600px; 
+            margin: auto; 
+            background: var(--card-bg); 
+            padding: 40px; 
+            border-radius: 15px; 
+        }
+
+        .input-group { margin-bottom: 20px; }
+
+        .input-group input, .input-group select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid var(--input-border); 
+            border-radius: 8px; 
+            background: var(--bg-color);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .btn-submit { 
+            width: 100%; padding: 15px; 
+            background: var(--primary-color); 
+            color: white; border: none; 
+            border-radius: 8px; cursor: pointer; font-size: 1rem;
+        }
+
+        footer { background: var(--header-bg); color: #fff; text-align: center; padding: 40px 0; margin-top: 50px; }
+
+        /* =========================================
+           5. МЕДИА СУРООЛОР (АДАПТАЦИЯ)
+           ========================================= */
+        @media (max-width: 992px) {
+            .container { width: 92%; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            
+            nav { 
+                position: absolute; 
+                top: 100%; 
+                left: -100%; 
+                width: 100%; 
+                height: 100vh; 
+                background: var(--header-bg); 
+                transition: 0.4s; 
+            }
+
+            nav.active { left: 0; }
+
+            nav ul { 
+                flex-direction: column; 
+                padding-top: 50px;
+                align-items: center;
+            }
+
+            nav ul li { margin: 20px 0; }
+            nav ul li a { font-size: 1.2rem; }
+
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo"><i class="fas fa-school"></i> №9 Мектеп</div>
+            
+            <div class="nav-wrapper">
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="#home">Башкы бет</a></li>
+                        <li><a href="#about">Мектеп</a></li>
+                        <li><a href="#teachers">Мугалимдер</a></li>
+                        <li><a href="#students">Кабыл алуу</a></li>
+                    </ul>
+                </nav>
+
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>А. Акматов атындагы №9 мектеп</h2>
+            <p>Биз менен бирге сапаттуу билим дүйнөсүнө кадам таштаңыз</p>
+            <a href="#about" class="btn">Кененирээк билүү</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">Мектеп тууралуу</h2>
+        <div class="grid">
+            <div class="card" style="grid-column: span calc(1, 1);">
+                <i class="fas fa-history fa-3x" style="color: var(--primary-color); margin-bottom:15px;"></i>
+                <h3>Тарыхыбыз</h3>
+                <p>Абдрахман Акматов атындагы №9 орто мектеп 1995-жылы негизделген. Мектеп билим берүүнүн сапатын жогорулатуу жана заманбап талаптарга жооп берген окуучуларды тарбиялоо максатында ачылган.
+                Алгач мектепте 300гө жакын окуучу билим алса, бүгүнкү күндө 800дөн ашык окуучу окуйт. Мектеп заманбап технологиялар менен жабдылып, компьютердик класстар, китепкана жана спорт зал менен камсыздалган.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-graduate fa-3x" style="color: var(--primary-color); margin-bottom:15px;"></i>
+                <h3>Миссиясы</h3>
+                <p>Мектептин негизги миссиясы —
+билимдүү, тарбиялуу, жоопкерчиликтүү жана заманбап технологияларды билген жаштарды тарбиялоо.
+
+Биздин максаттар:
+    •   Окуучуларга сапаттуу билим берүү
+    •   Ар бир баланын жөндөмүн өнүктүрүү
+    •   Маданияттуу жана патриот жарандарды тарбиялоо
+    •   Санарип билим берүүнү өнүктүрүү</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-teacher fa-3x" style="color: var(--primary-color); margin-bottom:15px;"></i>
+                <h3>50+ Мугалим</h3>
+                <p>Абдрахман Акматов атындагы №9 орто мектепте билим берүү сапаты жогору, тажрыйбалуу жана чыгармачыл мугалимдер эмгектенет.
+                Азыркы учурда мектепте 50дөн ашык мугалим иштейт. Алардын ичинде жогорку билимдүү, көп жылдык тажрыйбасы бар адистер бар. Көпчүлүк мугалимдер ар кандай квалификациялык курстардан өтүп, өз билимдерин дайыма жаңылап турушат.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="teachers" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Биздин мугалимдер</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" alt="Мугалим">
+                    <h4>Асанова Гүлмира</h4>
+                    <p>Директор</p>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" alt="Мугалим">
+                    <h4>Бакытов Нургазы</h4>
+                    <p>Информатика</p>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" alt="Мугалим">
+                    <h4>Садыкова Айнура</h4>
+                    <p>Математика</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="students" class="container">
+        <h2 class="section-title">Кабыл алууга билдирүү</h2>
+        <div class="form-container">
+            <form id="admissionForm">
+                <div class="input-group"><input type="text" placeholder="Аты-жөнүңүз" required></div>
+                <div class="input-group"><input type="tel" placeholder="Телефон номериңиз" required></div>
+                <div class="input-group">
+                    <select required>
+                        <option value="">Классты тандаңыз</option>
+                        <option>1-класс</option>
+                        <option>5-класс</option>
+                        <option>10-класс</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Жиберүү</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 А. Акматов атындагы №9 орто мектеби</p>
+            <p>Байланыш: +996 (555) 00 11 22 | Дарек: Акматов көчөсү, 9</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Түн/Күн режими
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Сакталган режимди жүктөө
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // 2. Мобилдик меню логикасы
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+
+        mobileMenu.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Менюдагы шилтемени басканда меню жабылат
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('active');
+                mobileMenu.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+
+        // 3. Форма жөнөтүү
+        document.getElementById('admissionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Ийгиликтүү жөнөтүлдү!");
+        });
+    </script>
+</body>
+</html>
