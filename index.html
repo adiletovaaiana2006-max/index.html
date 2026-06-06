@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>А. Акматов атындагы №9 мектеп</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+--primary: #004a99;
+--accent: #ffcc00;
+--dark: #0a2a44;
+--light: #f4f7fc;
+--text: #333;
+--white: #fff;
+--card-bg: #ffffff;
+--body-bg: #f4f7fc;
+--border: #ddd;
+}
+[data-theme="dark"] {
+--primary: #1e6fdf;
+--accent: #ffcc00;
+--dark: #0a0a1a;
+--light: #1a1a2e;
+--text: #e0e0e0;
+--white: #1e1e2f;
+--card-bg: #2a2a3a;
+--body-bg: #121212;
+--border: #444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); background: var(--body-bg); transition: all 0.3s ease; }
+header { background: var(--primary); color: white; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: bold; }
+.school-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: white; }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; z-index: 1100; }
+.burger span { display: block; width: 28px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease; }
+.burger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+nav ul { display: flex; list-style: none; gap: 1.2rem; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; padding: 0.5rem 0; }
+nav a:hover, nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.header-controls { display: flex; align-items: center; gap: 0.5rem; }
+.lang-toggle, .theme-toggle { cursor: pointer; font-size: 1rem; color: var(--accent); background: rgba(0,0,0,0.2); padding: 0.4rem 0.7rem; border-radius: 8px; text-align: center; font-weight: 600; transition: all 0.3s; min-width: 45px; }
+.lang-toggle:hover, .theme-toggle:hover { background: rgba(255,204,0,0.3); color: white; }
+.theme-toggle { font-size: 1.1rem; width: 38px; padding: 0.4rem; border-radius: 50%; text-align: center; }
+.page { display: none; padding: 2rem 0; animation: fadeIn 0.4s ease; }
+.page.active-page { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px);} to { opacity: 1; transform: translateY(0);} }
+.hero { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 3rem 1rem; border-radius: 20px; margin-bottom: 2rem; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.home-hero { width: 100vw; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 5rem 1.5rem; border-radius: 0; margin-bottom: 0; box-shadow: none; position: relative; overflow: hidden; }
+.home-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffcc00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom; background-size: cover; animation: wave 10s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-20px); } }
+.home-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); animation: slideDown 1s ease; position: relative; z-index: 1; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+.home-hero p { font-size: 1.8rem; opacity: 0.9; margin-bottom: 2rem; animation: fadeInUp 1s ease 0.3s both; position: relative; z-index: 1; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; animation: fadeInUp 1s ease 0.6s both; }
+.hero-btn { background: var(--accent); color: var(--dark); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+.hero-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255, 204, 0, 0.4); }
+.hero-btn.secondary { background: transparent; border: 2px solid white; color: white; }
+.hero-btn.secondary:hover { background: white; color: var(--primary); }
+.hero-slider { width: 100vw; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); position: relative; overflow: hidden; height: 500px; }
+.slider-container { display: flex; transition: transform 0.5s ease; height: 100%; }
+.slide { min-width: 100%; height: 100%; position: relative; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 3rem 2rem 2rem; color: white; }
+.slide-overlay h3 { font-size: 2rem; margin-bottom: 0.5rem; }
+.slider-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+.slider-dot { width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s; }
+.slider-dot.active { background: var(--accent); width: 40px; border-radius: 10px; }
+.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.3); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; font-size: 1.5rem; z-index: 10; }
+.slider-arrow:hover { background: rgba(255,255,255,0.6); }
+.slider-arrow.prev { left: 20px; }
+.slider-arrow.next { right: 20px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 3rem 0; background: var(--card-bg); }
+.feature-card { text-align: center; padding: 2rem; border-radius: 20px; background: var(--body-bg); transition: all 0.3s; animation: float 3s ease-in-out infinite; }
+.feature-card:nth-child(2) { animation-delay: 0.5s; }
+.feature-card:nth-child(3) { animation-delay: 1s; }
+.feature-card:nth-child(4) { animation-delay: 1.5s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.feature-card:hover { transform: translateY(-15px) !important; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.feature-card i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+.feature-card h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.3rem; }
+.card { background: var(--card-bg); border-radius: 15px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.3s; border: 1px solid var(--border); }
+.card:hover { transform: translateY(-5px); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.teachers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.teacher-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.12); transition: all 0.3s; border: 2px solid var(--border); cursor: pointer; }
+.teacher-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.2); border-color: var(--primary); }
+.teacher-card img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.3s; }
+.teacher-card:hover img { transform: scale(1.05); }
+.teacher-card .teacher-info { padding: 1.5rem; }
+.teacher-card h3 { margin: 0 0 0.5rem; color: var(--primary); font-size: 1.3rem; }
+.teacher-card p { color: var(--text); margin: 0; }
+.teacher-card .subject-badge { display: inline-block; background: var(--accent); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-top: 0.5rem; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center; padding: 1rem; }
+.modal.active { display: flex; animation: fadeIn 0.3s; }
+.modal-content { background: var(--card-bg); border-radius: 25px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: slideUp 0.3s; }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-close { position: absolute; top: 15px; right: 15px; background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; font-size: 1.5rem; z-index: 10; transition: all 0.3s; }
+.modal-close:hover { background: var(--accent); color: var(--dark); transform: rotate(90deg); }
+.modal-header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; padding: 3rem 2rem 2rem; text-align: center; position: relative; }
+.modal-header img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--accent); object-fit: cover; margin-bottom: 1rem; }
+.modal-header h2 { margin: 0 0 0.5rem; font-size: 1.8rem; }
+.modal-header .modal-subject { display: inline-block; background: var(--accent); color: var(--dark); padding: 0.4rem 1.5rem; border-radius: 25px; font-weight: bold; margin-top: 0.5rem; }
+.modal-body { padding: 2rem; }
+.modal-info-row { display: flex; align-items: center; padding: 1rem; margin-bottom: 1rem; background: var(--body-bg); border-radius: 12px; transition: all 0.3s; }
+.modal-info-row:hover { transform: translateX(10px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.modal-info-row i { width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; font-size: 1.3rem; }
+.modal-info-row .info-label { font-weight: bold; color: var(--primary); display: block; font-size: 0.85rem; margin-bottom: 0.2rem; }
+.modal-info-row .info-value { color: var(--text); }
+.class-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem; justify-content: center; }
+.class-btn { background: #e0e0e0; border: none; padding: 0.6rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+[data-theme="dark"] .class-btn { background: #3a3a4a; color: white; }
+.class-btn.active, .class-btn:hover { background: var(--primary); color: white; }
+.schedule-table { background: var(--card-bg); border-radius: 15px; padding: 1rem; overflow-x: auto; border: 1px solid var(--border); }
+.schedule-wrapper { overflow-x: auto; background: var(--card-bg); border-radius: 15px; padding: 1rem; border: 1px solid var(--border); }
+.schedule-table-modern { width: 100%; border-collapse: collapse; min-width: 600px; }
+.schedule-table-modern th, .schedule-table-modern td { padding: 12px 8px; text-align: center; border: 1px solid var(--border); vertical-align: middle; }
+.schedule-table-modern th { background: var(--primary); color: white; font-weight: 600; position: sticky; top: 0; }
+.schedule-table-modern td:first-child { background: var(--light); font-weight: bold; color: var(--primary); width: 80px; }
+[data-theme="dark"] .schedule-table-modern td:first-child { background: #3a3a4a; }
+.schedule-table-modern tr:hover { background: rgba(0, 74, 153, 0.05); }
+[data-theme="dark"] .schedule-table-modern tr:hover { background: rgba(30, 111, 223, 0.1); }
+.schedule-title { text-align: center; margin-bottom: 1rem; color: var(--primary); font-size: 1.3rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--primary); color: white; }
+.form-container { background: var(--card-bg); padding: 2rem; border-radius: 20px; max-width: 700px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--border); }
+.input-group { margin-bottom: 1rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary); }
+.input-group input, .input-group select, .input-group textarea { width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: var(--body-bg); color: var(--text); }
+.input-group input[type="file"] { padding: 0.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-submit { background: var(--primary); color: white; border: none; padding: 0.8rem; width: 100%; border-radius: 30px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+.btn-submit:hover { background: var(--dark); }
+.admin-warning, .teacher-warning { background: #fff3cd; color: #856404; padding: 0.8rem; border-radius: 10px; margin-bottom: 1rem; text-align: center; font-size: 0.9rem; border: 1px solid #ffeeba; }
+[data-theme="dark"] .admin-warning, [data-theme="dark"] .teacher-warning { background: #3a321f; color: #e0c87a; border-color: #5c502a; }
+.btn-danger { background: #cc0000; }
+.btn-danger:hover { background: #990000; }
+.btn-success { background: #28a745; }
+.btn-success:hover { background: #1e7e34; }
+.admin-action-btn { padding: 5px 10px; font-size: 0.8rem; border-radius: 5px; border: none; cursor: pointer; margin-right: 5px; color: white; }
+.btn-edit { background: #007bff; }
+.btn-delete { background: #dc3545; }
+.best-students-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.best-student-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transition: transform 0.3s; border: 3px solid var(--accent); text-align: center; }
+.best-student-card:hover { transform: translateY(-10px) scale(1.02); }
+.best-student-card img { width: 100%; height: 300px; object-fit: cover; }
+.best-student-card h3 { color: var(--primary); margin: 1rem 0 0.5rem; font-size: 1.3rem; }
+.best-student-card p { color: var(--text); padding: 0 1rem 1rem; }
+.badge { background: var(--accent); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-weight: bold; display: inline-block; margin: 0.5rem; }
+.clubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.club-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--border); transition: all 0.3s; display: flex; flex-direction: column; width: 100%; }
+.club-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-color: var(--primary); }
+.club-header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; padding: 2rem 1.5rem; text-align: center; }
+.club-header i { font-size: 3rem; margin-bottom: 1rem; color: var(--accent); }
+.club-header h3 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+.club-header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+.club-body { padding: 1.5rem; flex: 1; }
+.club-body h4 { color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem; }
+.club-schedule-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.club-schedule-table th, .club-schedule-table td { padding: 0.7rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.club-schedule-table th { background: var(--light); color: var(--primary); font-weight: bold; }
+[data-theme="dark"] .club-schedule-table th { background: #3a3a4a; }
+.club-schedule-table tr:hover { background: rgba(0, 74, 153, 0.05); }
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.achievement-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.12); transition: all 0.3s; border: 2px solid var(--border); }
+.achievement-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); border-color: var(--accent); }
+.achievement-card img { width: 100%; height: 220px; object-fit: cover; }
+.achievement-card-body { padding: 1.5rem; }
+.achievement-card-body h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.2rem; }
+.achievement-card-body p { color: var(--text); line-height: 1.6; }
+.achievement-card-body .ach-badge { display: inline-block; background: var(--accent); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-top: 0.8rem; }
+.values-mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.vm-card { background: var(--card-bg); border-radius: 20px; padding: 2rem; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-left: 5px solid var(--accent); transition: all 0.3s; }
+.vm-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+.vm-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+.vm-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.4rem; }
+.vm-card p { color: var(--text); line-height: 1.8; font-size: 1rem; }
+.vm-card ul { list-style: none; padding: 0; }
+.vm-card ul li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+.vm-card ul li:last-child { border-bottom: none; }
+.vm-card ul li i { font-size: 1rem; color: var(--accent); margin-bottom: 0; }
+.map-container { width: 100%; height: 300px; border-radius: 15px; overflow: hidden; margin-top: 1rem; border: 2px solid var(--border); }
+.map-container iframe { width: 100%; height: 100%; border: none; }
+footer { background: var(--dark); color: white; padding: 2rem 0 1rem; margin-top: 3rem; }
+.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+.footer-section h3 { margin-bottom: 1rem; color: var(--accent); }
+.footer-section p, .footer-section a { color: #ccc; text-decoration: none; line-height: 1.8; }
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom { text-align: center; padding-top: 1rem; border-top: 1px solid #444; }
+
+/* --- МОБИЛЬДИК ВЕРСИЯ ҮЧҮН ЖАҢЫ СТИЛДЕР --- */
+@media (max-width: 900px) {
+    .burger { display: flex; order: 2; }
+    .header-controls .lang-toggle { display: none !important; }
+    .header-controls .theme-toggle { order: 1; margin-right: auto; }
+    nav { position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px; height: 100vh; background: var(--dark); transition: left 0.3s ease; z-index: 1050; padding: 5rem 2rem 2rem; overflow-y: auto; box-shadow: 5px 0 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; }
+    nav.open { left: 0; }
+    nav ul { flex-direction: column; gap: 0; flex: 1; }
+    nav ul li { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    nav ul li:last-child { border-bottom: none; }
+    nav a { display: block; padding: 1rem 0; font-size: 1.1rem; }
+    .nav-lang-toggle { display: block !important; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); text-align: center; }
+    .nav-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1040; }
+    .nav-overlay.active { display: block; }
+    .header-flex { flex-wrap: nowrap; }
+    .form-row { grid-template-columns: 1fr; }
+    .home-hero h1 { font-size: 2rem; }
+    .home-hero p { font-size: 1.2rem; }
+    .hero-slider { height: 300px; }
+    .slide-overlay h3 { font-size: 1.3rem; }
+    .clubs-grid, .achievements-grid, .values-mission-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+}
+@media (min-width: 901px) { .nav-lang-toggle { display: none !important; } }
+@media (max-width: 480px) {
+    .logo { font-size: 1.1rem; }
+    .school-logo { width: 45px; height: 45px; }
+    .home-hero { padding: 3rem 1rem; }
+    .home-hero h1 { font-size: 1.6rem; }
+    .home-hero p { font-size: 1rem; }
+    .hero-btn { padding: 0.8rem 1.5rem; font-size: 0.9rem; }
+}
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.dashboard-card { background: var(--card-bg); border-radius: 15px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+.dashboard-card h3 { color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.dashboard-card ul { list-style: none; padding: 0; }
+.dashboard-card ul li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+.dashboard-card ul li:last-child { border-bottom: none; }
+.dashboard-card ul li i { color: var(--accent); }
+.logout-btn { background: #dc3545; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 30px; cursor: pointer; font-weight: bold; margin-top: 1rem; transition: 0.3s; }
+.logout-btn:hover { background: #c82333; }
+</style>
+</head>
+<body>
+<div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+<header>
+<div class="container header-flex">
+<div class="logo">
+<img src="logo.png" alt="№9 Мектеп" class="school-logo">
+<span data-i18n="school_name">№9 Мектеп</span>
+</div>
+<nav id="mainNav">
+<ul>
+<li><a href="#" data-page="home" class="nav-link active" data-i18n="nav_home">Башкы бет</a></li>
+<li><a href="#" data-page="about" class="nav-link" data-i18n="nav_about">Мектеп тууралуу</a></li>
+<li><a href="#" data-page="achievements" class="nav-link" data-i18n="nav_achievements">Жетишкендиктер</a></li>
+<li><a href="#" data-page="teachers" class="nav-link" data-i18n="nav_teachers">Мугалимдер</a></li>
+<li><a href="#" data-page="clubs" class="nav-link" data-i18n="nav_clubs">Кружоктор</a></li>
+<li><a href="#" data-page="schedule" class="nav-link" data-i18n="nav_schedule">Расписание</a></li>
+<li><a href="#" data-page="best-students" class="nav-link" data-i18n="nav_best">Мыкты окуучулар</a></li>
+<li><a href="#" data-page="admission" class="nav-link" data-i18n="nav_admission">Кабыл алуу</a></li>
+<li><a href="#" data-page="teacher-cabinet" class="nav-link" data-i18n="nav_teacher_cabinet">Мугалимдер кабинети</a></li>
+<li><a href="#" data-page="admin" class="nav-link" data-i18n="nav_admin">Админка</a></li>
+</ul>
+<div class="nav-lang-toggle lang-toggle" id="mobileLangToggle" title="Тилди алмаштыруу">🇷🇺 RU</div>
+</nav>
+<div class="header-controls">
+<div class="lang-toggle" id="langToggle" title="Тилди алмаштыруу">🇷🇺 RU</div>
+<div class="theme-toggle" id="themeToggle" title="Теманы алмаштыруу"><i class="fas fa-moon"></i></div>
+<div class="burger" id="burger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</div>
+</div>
+</header>
+<main class="container">
+<!-- HOME PAGE -->
+<div id="homePage" class="page active-page">
+<div class="home-hero">
+<h1 data-i18n="hero_title">🏫 А. Акматов атындагы №9 мектеп</h1>
+<p data-i18n="hero_subtitle">Сапаттуу билимдин булагы - Келечектин пайдубалы</p>
+<div class="hero-buttons">
+<a href="#" class="hero-btn" onclick="showPage('admission')"><i class="fas fa-user-plus"></i> <span data-i18n="btn_admission">Кабыл алуу</span></a>
+<a href="#" class="hero-btn secondary" onclick="showPage('about')"><i class="fas fa-info-circle"></i> <span data-i18n="btn_more">Кененирээк</span></a>
+</div>
+</div>
+<div class="hero-slider">
+<div class="slider-container" id="sliderContainer">
+<div class="slide"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200" alt="Мектеп 1"><div class="slide-overlay"><h3 data-i18n="slide1_title">Заманбап билим берүү</h3><p data-i18n="slide1_desc">Биздин мектепте эң жогорку сапаттагы билим аласыз</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200" alt="Мектеп 2"><div class="slide-overlay"><h3 data-i18n="slide2_title">Тажрыйбалуу мугалимдер</h3><p data-i18n="slide2_desc">Кесипкөй устаттар менен иштешибиз</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1200" alt="Мектеп 3"><div class="slide-overlay"><h3 data-i18n="slide3_title">Спорт жана ден соолук</h3><p data-i18n="slide3_desc">Дене тарбия жана спорттук ийгиликтер</p></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1427504746696-ea5abd7dfe3b?w=1200" alt="Мектеп 4"><div class="slide-overlay"><h3 data-i18n="slide4_title">Чыгармачылык өнүгүү</h3><p data-i18n="slide4_desc">Кружоктор жана кошумча ийримдер</p></div></div>
+</div>
+<div class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></div>
+<div class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></div>
+<div class="slider-controls" id="sliderControls"></div>
+</div>
+<div class="features">
+<div class="feature-card"><i class="fas fa-graduation-cap"></i><h3 data-i18n="feat_students">800+ Окуучу</h3><p data-i18n="feat_students_desc">Биздин мектепте 800дөн ашык окуучу билим алат</p></div>
+<div class="feature-card"><i class="fas fa-chalkboard-teacher"></i><h3 data-i18n="feat_teachers">50+ Мугалим</h3><p data-i18n="feat_teachers_desc">Жогорку квалификациялуу мугалимдер</p></div>
+<div class="feature-card"><i class="fas fa-trophy"></i><h3 data-i18n="feat_wins">150+ Жеңиштер</h3><p data-i18n="feat_wins_desc">Олимпиада жана конкурстардагы жеңиштер</p></div>
+<div class="feature-card"><i class="fas fa-laptop"></i><h3 data-i18n="feat_classes">Заманбап Классстар</h3><p data-i18n="feat_classes_desc">Компьютердик жана илимий лабораториялар</p></div>
+</div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="aboutPage" class="page">
+<div class="hero"><h1 data-i18n="about_title">Мектеп тууралуу</h1></div>
+<div class="grid">
+<div class="card"><i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i><h3 data-i18n="about_history_title">Тарыхыбыз</h3><p data-i18n="about_history_desc">Абдрахман Акматов атындагы №9 орто мектеп 1995-жылы негизделген. Мектепте 800дөн ашык окуучу билим алат. Мектеп заманбап технологиялар менен жабдылып, компьютердик класстар, китепкана жана спорт зал менен камсыздалган.</p></div>
+<div class="card"><i class="fas fa-eye fa-2x" style="color: var(--primary);"></i><h3 data-i18n="about_vision_title">Көз карашыбыз</h3><p data-i18n="about_vision_desc">Биздин көз карашыбыз — ар бир окуучунун жеке өзгөчөлүгүн эске алуу менен, алардын интеллектуалдык, руханий жана дене-бой жактан гармониялуу өнүгүүсүнө шарт түзүү. Биз келечектин жоопкерчиликтүү, билимдүү жана патриот жарандарын тарбиялоону максат кылабыз.</p></div>
+</div>
+<div class="values-mission-grid">
+<div class="vm-card"><i class="fas fa-heart"></i><h3 data-i18n="about_values_title">💎 Баалуулуктарыбыз</h3>
+<ul>
+<li><i class="fas fa-star"></i> <span data-i18n="val_1"><strong>Билим</strong> — Ар бир окуучунун билим алууга болгон укугун коргоо жана сапаттуу билим берүү</span></li>
+<li><i class="fas fa-star"></i> <span data-i18n="val_2"><strong>Урматтоо</strong> — Мугалимдерди, окуучуларды жана ата-энелерди урматтоо</span></li>
+<li><i class="fas fa-star"></i> <span data-i18n="val_3"><strong>Ынтымак</strong> — Жамаатта ынтымак, достук жана колдоо атмосферасын түзүү</span></li>
+<li><i class="fas fa-star"></i> <span data-i18n="val_4"><strong>Чыгармачылык</strong> — Ар бир окуучунун чыгармачылык потенциалын ачуу</span></li>
+<li><i class="fas fa-star"></i> <span data-i18n="val_5"><strong>Жоопкерчилик</strong> — Өз аракеттерине жана сөздөрүнө жоопкерчиликтүү болууга үйрөтүү</span></li>
+<li><i class="fas fa-star"></i> <span data-i18n="val_6"><strong>Мекенчилдик</strong> — Кыргызстандын тарыхын, маданиятын жана тилин сыйлоо</span></li>
+</ul></div>
+<div class="vm-card"><i class="fas fa-bullseye"></i><h3 data-i18n="about_mission_title">🎯 Миссиябыз</h3><p data-i18n="about_mission_desc">Биздин миссиябыз — заманбап билим берүү стандарттарына ылайык, ар бир окуучуга дүйнөлүк деңгээлдеги билим берүү менен бирге, улуттук баалуулуктарды сактоо. Биз окуучуларыбызды критикалык ой жүгүртүүгө, көз карандысыз чечим чыгарууга, командалык иштөөгө жана коомго пайда алып келүүгө даярдайбыз. Мектебибиз ар бир баланын талантын ачып, аны келечекте ийгиликтүү инсан катары калыптандырууга умтулат. Биз билим берүүнү жөн гана сабак өтүү деп эмес, инсанды тарбиялоо деп түшүнөбүз.</p></div>
+</div>
+</div>
+
+<!-- ACHIEVEMENTS PAGE -->
+<div id="achievementsPage" class="page"><div class="hero"><h1 data-i18n="ach_page_title">🏆 Биздин жетишкендиктер</h1><p data-i18n="ach_page_subtitle">Мектептин реалдуу ийгиликтери жана сыйлыктары</p></div><div class="achievements-grid" id="achievementsGrid"></div></div>
+
+<!-- TEACHERS PAGE -->
+<div id="teachersPage" class="page"><div class="hero"><h1 data-i18n="teachers_title">Биздин мугалимдер</h1><p data-i18n="teachers_subtitle">Кесипкөй жана тажрыйбалуу устаттар</p></div><div class="teachers-grid" id="teachersGrid"></div></div>
+
+<!-- CLUBS PAGE -->
+<div id="clubsPage" class="page"><div class="hero"><h1 data-i18n="clubs_title">🎯 Кружоктор жана ийримдер</h1><p data-i18n="clubs_subtitle">Кошумча билим алуу үчүн кружокторго катышыңыз</p></div><div class="clubs-grid" id="clubsGrid"></div></div>
+
+<!-- SCHEDULE PAGE -->
+<div id="schedulePage" class="page"><div class="hero"><h1 data-i18n="schedule_title">Сабак расписаниеси</h1><p data-i18n="schedule_subtitle">1-класстан 11-класска чейин</p></div><div class="class-buttons" id="classButtons"></div><div class="schedule-table" id="scheduleDisplay"></div></div>
+
+<!-- BEST STUDENTS PAGE -->
+<div id="bestStudentsPage" class="page"><div class="hero"><h1 data-i18n="best_title">🏆 Мыкты окуучуларыбыз</h1><p data-i18n="best_subtitle">Биздин сыймыгыбыз - мыкты окуучулар</p></div><div class="best-students-grid" id="bestStudentsGrid"></div></div>
+
+<!-- ADMISSION PAGE -->
+<div id="admissionPage" class="page">
+<div class="hero"><h1 data-i18n="admission_title">Кабыл алууга арыз</h1><p data-i18n="admission_subtitle">Төмөнкү форманы толтуруңуз</p></div>
+<div class="form-container">
+<h2 style="text-align:center; margin-bottom:1.5rem; color:var(--primary)" data-i18n="admission_form_title">Окуучу жөнүндө маалымат</h2>
+<form id="admissionForm">
+<div class="form-row">
+<div class="input-group"><label><i class="fas fa-user"></i> <span data-i18n="form_name">Аты-жөнү</span> *</label><input type="text" id="fullName" placeholder="Аты, атасынын аты, фамилиясы" required></div>
+<div class="input-group"><label><i class="fas fa-id-card"></i> <span data-i18n="form_pin">Окуучунун PIN</span> *</label><input type="text" id="studentPin" placeholder="14 сан" maxlength="14" required></div>
+</div>
+<div class="form-row">
+<div class="input-group"><label><i class="fas fa-graduation-cap"></i> <span data-i18n="form_class">Классы</span> *</label><select id="classSelect" required><option value="" data-i18n="form_class_select">Классты тандаңыз</option><option>1-класс</option><option>2-класс</option><option>3-класс</option><option>4-класс</option><option>5-класс</option><option>6-класс</option><option>7-класс</option><option>8-класс</option><option>9-класс</option><option>10-класс</option><option>11-класс</option></select></div>
+<div class="input-group"><label><i class="fas fa-users"></i> <span data-i18n="form_family">Үй-бүлөлүк абалы</span> *</label><select id="familyStatus" required><option value="" data-i18n="form_family_select">Тандаңыз</option><option data-i18n="family_full">Толук үй-бүлө</option><option data-i18n="family_incomplete">Толук эмес үй-бүлө</option><option data-i18n="family_large">Көп балалуу үй-бүлө</option><option data-i18n="family_orphan">Жетим бала</option><option data-i18n="family_no_parents">Ата-эненин камкордугусуз калган</option></select></div>
+</div>
+<div class="form-row">
+<div class="input-group"><label><i class="fas fa-phone"></i> <span data-i18n="form_phone">Ата-эненин телефону</span> *</label><input type="tel" id="phone" placeholder="+996 (___) ___-___" required></div>
+<div class="input-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="email" placeholder="email@example.com"></div>
+</div>
+<div class="input-group"><label><i class="fas fa-home"></i> <span data-i18n="form_address">Дареги</span></label><input type="text" id="address" placeholder="Шаар, көчө, үй"></div>
+<div class="input-group"><label><i class="fas fa-image"></i> <span data-i18n="form_photo">Окуучунун сүрөтү (3x4 см)</span></label><input type="file" id="studentPhoto" accept="image/*"><small style="color:#666; display:block; margin-top:0.3rem" data-i18n="form_photo_hint">JPG, PNG форматында, макс. 2MB</small></div>
+<div class="input-group"><label><i class="fas fa-comment"></i> <span data-i18n="form_additional">Кошумча маалымат</span></label><input type="text" id="additionalInfo" placeholder="Кошумча эскертүүлөр"></div>
+<button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> <span data-i18n="btn_submit">Арыз жиберүү</span></button>
+</form>
+<p style="text-align:center; margin-top:1.5rem; color:var(--primary)"><i class="fab fa-whatsapp"></i> <span data-i18n="contact_whatsapp">Суроолор үчүн:</span> +996 777 00 27 72</p>
+</div>
+</div>
+
+<!-- TEACHER CABINET PAGE -->
+<div id="teacherCabinetPage" class="page">
+<div class="hero"><h1 data-i18n="teacher_cabinet_title">Мугалимдер кабинети</h1><p data-i18n="teacher_cabinet_subtitle">Онлайн сабак өтүү жана пландарды башкаруу</p></div>
+<div id="teacherLoginForm" class="form-container" style="max-width:450px; margin: 0 auto;">
+<h3 style="text-align:center; margin-bottom:1rem;" data-i18n="teacher_login_title">Системага кирүү</h3>
+<div class="input-group"><label data-i18n="teacher_email">Email</label><input type="email" id="teacherEmail" placeholder="sabyr.turdukulov@school9.kg"></div>
+<div class="input-group"><label data-i18n="teacher_password">Пароль</label><input type="password" id="teacherPass" placeholder="Паролду киргизиңиз"></div>
+<button class="btn-submit" onclick="checkTeacherLogin()" data-i18n="btn_login">Кирүү</button>
+<p style="text-align:center; margin-top:1rem; font-size:0.9rem; color:#666;" data-i18n="teacher_login_hint">Демейки пароль: 1234</p>
+</div>
+<div id="teacherDashboard" style="display:none;">
+<div class="teacher-warning"><i class="fas fa-info-circle"></i> <span data-i18n="teacher_welcome_msg">Кош келиңиз! Сиз онлайн режимде сабак өтө аласыз жана пландарыңызды көрө аласыз.</span></div>
+<div class="dashboard-grid" id="dashboardContent"></div>
+<button class="logout-btn" onclick="teacherLogout()" style="display:block; margin: 2rem auto;"><i class="fas fa-sign-out-alt"></i> <span data-i18n="btn_logout">Чыгуу</span></button>
+</div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="adminPage" class="page">
+<div class="hero"><h1 data-i18n="admin_title">Админ панел</h1></div>
+<div id="adminLogin" class="form-container" style="max-width:400px;">
+<h3 style="text-align:center;margin-bottom:1rem;" data-i18n="admin_login_title">Системага кирүү</h3>
+<div class="input-group"><input type="text" id="adminUser" placeholder="Логин (admin)"></div>
+<div class="input-group"><input type="password" id="adminPass" placeholder="Пароль (1234)"></div>
+<button class="btn-submit" onclick="checkAdminLogin()" data-i18n="btn_login">Кирүү</button>
+</div>
+<div id="adminContent" style="display:none;">
+<div class="admin-warning">⚠️ <span data-i18n="admin_warning">Эскертүү: Бардык өзгөрүүлөр браузерде сакталат. Мугалимдерди, окуучуларды жана расписаниени ушул жерден өзгөртсөңүз болот.</span></div>
+<div class="class-buttons">
+<button class="class-btn active" onclick="switchAdminTab('messages')" data-i18n="admin_tab_messages">📨 Билдирүүлөр</button>
+<button class="class-btn" onclick="switchAdminTab('teachers')" data-i18n="admin_tab_teachers">👨‍🏫 Мугалимдер</button>
+<button class="class-btn" onclick="switchAdminTab('students')" data-i18n="admin_tab_students">🏆 Окуучулар</button>
+<button class="class-btn" onclick="switchAdminTab('schedule-admin')" data-i18n="admin_tab_schedule">📅 Расписание</button>
+<button class="class-btn" onclick="switchAdminTab('docs')" data-i18n="admin_tab_docs">📄 Документтер</button>
+<button class="class-btn" onclick="switchAdminTab('settings')" data-i18n="admin_tab_settings">⚙️ Сайтты тууралоо</button>
+</div>
+<div id="adminMessages" class="schedule-table">
+<h3 class="schedule-title" data-i18n="admin_messages_title">Формадан түшкөн арыздар</h3>
+<div style="overflow-x:auto;"><table class="schedule-table-modern"><thead><tr><th data-i18n="tbl_time">Убакыт</th><th data-i18n="tbl_name">Аты-жөнү</th><th data-i18n="tbl_pin">PIN</th><th data-i18n="tbl_class">Класс</th><th data-i18n="tbl_family">Үй-бүлө</th><th data-i18n="tbl_phone">Телефон</th><th data-i18n="tbl_action">Иш-аракет</th></tr></thead><tbody id="messagesTableBody"></tbody></table></div>
+<button class="btn-submit btn-danger" style="max-width:220px;margin-top:1rem;" onclick="clearMessages()" data-i18n="btn_clear_all">🗑️ Баарын тазалоо</button>
+</div>
+<div id="adminTeachers" style="display:none;">
+<div class="form-container" style="margin:0 auto 2rem; max-width:600px;">
+<h3 style="text-align:center;margin-bottom:1rem;" data-i18n="admin_teacher_add">Мугалим кошуу / Оңдоо</h3>
+<input type="hidden" id="editTeacherId">
+<div class="form-row"><div class="input-group"><input type="text" id="tName" placeholder="Аты-жөнү"></div><div class="input-group"><input type="text" id="tSubject" placeholder="Предмети"></div></div>
+<div class="form-row"><div class="input-group"><input type="text" id="tImg" placeholder="Сүрөт шилтемеси (URL)"></div><div class="input-group"><input type="text" id="tExp" placeholder="Стажы (мис: 10 жыл)"></div></div>
+<div class="form-row"><div class="input-group"><input type="text" id="tEdu" placeholder="Билими"></div><div class="input-group"><input type="text" id="tPhone" placeholder="Телефону"></div></div>
+<div class="form-row"><div class="input-group"><input type="text" id="tCat" placeholder="Категориясы"></div><div class="input-group"><input type="text" id="tAch" placeholder="Жетишкендиги"></div></div>
+<div class="input-group"><input type="email" id="tEmail" placeholder="Email"></div>
+<div class="input-group"><input type="text" id="tPass" placeholder="Пароль (мис: 1234)"></div>
+<button class="btn-submit btn-success" onclick="saveTeacher()" data-i18n="btn_save">💾 Сактоо</button>
+<button class="btn-submit" style="background:#6c757d; margin-top:0.5rem;" onclick="clearTeacherForm()" data-i18n="btn_clear">❌ Тазалоо</button>
+</div>
+<div class="schedule-table">
+<h3 class="schedule-title" data-i18n="admin_teachers_list">Мугалимдер тизмеси</h3>
+<div style="overflow-x:auto;"><table class="schedule-table-modern"><thead><tr><th data-i18n="tbl_photo">Сүрөт</th><th data-i18n="tbl_name">Аты-жөнү</th><th data-i18n="tbl_subject">Предмет</th><th data-i18n="tbl_action">Иш-аракет</th></tr></thead><tbody id="adminTeachersTableBody"></tbody></table></div>
+</div>
+</div>
+<div id="adminStudents" style="display:none;">
+<div class="form-container" style="margin:0 auto 2rem; max-width:600px;">
+<h3 style="text-align:center;margin-bottom:1rem;" data-i18n="admin_student_add">Мыкты окуучу кошуу / Оңдоо</h3>
+<input type="hidden" id="editStudentId">
+<div class="input-group"><input type="text" id="sName" placeholder="Аты-жөнү"></div>
+<div class="form-row"><div class="input-group"><input type="text" id="sClass" placeholder="Классы"></div><div class="input-group"><input type="text" id="sAch" placeholder="Жетишкендиги"></div></div>
+<div class="input-group"><input type="text" id="sImg" placeholder="Сүрөт шилтемеси (URL)"></div>
+<button class="btn-submit btn-success" onclick="saveStudent()" data-i18n="btn_save">💾 Сактоо</button>
+<button class="btn-submit" style="background:#6c757d; margin-top:0.5rem;" onclick="clearStudentForm()" data-i18n="btn_clear">❌ Тазалоо</button>
+</div>
+<div class="schedule-table">
+<h3 class="schedule-title" data-i18n="admin_students_list">Мыкты окуучулар тизмеси</h3>
+<div style="overflow-x:auto;"><table class="schedule-table-modern"><thead><tr><th data-i18n="tbl_photo">Сүрөт</th><th data-i18n="tbl_name">Аты-жөнү</th><th data-i18n="tbl_class">Класс</th><th data-i18n="tbl_action">Иш-аракет</th></tr></thead><tbody id="adminStudentsTableBody"></tbody></table></div>
+</div>
+</div>
+<div id="adminSchedule" style="display:none;">
+<div class="form-container" style="margin:0 auto 2rem; max-width:800px;">
+<h3 style="text-align:center;margin-bottom:1rem;" data-i18n="admin_schedule_edit">Расписаниени оңдоо</h3>
+<div class="input-group"><label data-i18n="admin_class_select">Классты тандаңыз:</label><select id="adminClassSelect" onchange="loadAdminSchedule()"><option value="1-класс">1-класс</option><option value="2-класс">2-класс</option><option value="3-класс">3-класс</option><option value="4-класс">4-класс</option><option value="5-класс">5-класс</option><option value="6-класс">6-класс</option><option value="7-класс">7-класс</option><option value="8-класс">8-класс</option><option value="9-класс">9-класс</option><option value="10-класс">10-класс</option><option value="11-класс">11-класс</option></select></div>
+<div id="adminScheduleEditor" style="margin-top:1rem;"></div>
+<button class="btn-submit btn-success" style="margin-top:1rem;" onclick="saveAdminSchedule()" data-i18n="btn_save_schedule">💾 Расписаниени сактоо</button>
+</div>
+</div>
+<div id="adminDocs" style="display:none;">
+<div class="form-container" style="margin:0 auto 2rem; max-width:600px;">
+<h3 style="text-align:center;margin-bottom:1rem;" data-i18n="admin_doc_upload">Документ жүктөө</h3>
+<div class="input-group"><input type="file" id="docFileInput" accept="*/*"></div>
+<div class="input-group"><input type="text" id="docNameInput" placeholder="Документтин аталышы (милдеттүү эмес)"></div>
+<button class="btn-submit btn-success" onclick="uploadDocument()" data-i18n="btn_upload">📤 Жүктөө</button>
+</div>
+<div class="schedule-table">
+<h3 class="schedule-title" data-i18n="admin_docs_list">Жүктөлгөн документтер</h3>
+<div style="overflow-x:auto;"><table class="schedule-table-modern"><thead><tr><th>№</th><th data-i18n="tbl_name">Аталышы</th><th data-i18n="tbl_format">Форматы</th><th data-i18n="tbl_size">Көлөмү</th><th data-i18n="tbl_date">Күнү</th><th data-i18n="tbl_action">Иш-аракет</th></tr></thead><tbody id="docsTableBody"></tbody></table></div>
+</div>
+</div>
+
+<!-- ADMIN SETTINGS PAGE (ЖАҢЫ КОШУЛДУ) -->
+<div id="adminSettings" style="display:none;">
+<div class="form-container" style="margin:0 auto 2rem; max-width:800px;">
+<h3 style="text-align:center;margin-bottom:1.5rem;" data-i18n="admin_settings_title">🎨 Сайтты тууралоо</h3>
+<h4 style="color:var(--primary); margin-bottom:1rem;">🎨 Түстөр (Colors)</h4>
+<div class="form-row">
+<div class="input-group"><label>Негизги түс (Primary)</label><input type="color" id="setColorPrimary" value="#004a99"></div>
+<div class="input-group"><label>Акцент түс (Accent)</label><input type="color" id="setColorAccent" value="#ffcc00"></div>
+</div>
+<div class="form-row">
+<div class="input-group"><label>Караңгы түс (Dark)</label><input type="color" id="setColorDark" value="#0a2a44"></div>
+<div class="input-group"><label>Фон түсү (Background)</label><input type="color" id="setColorBodyBg" value="#f4f7fc"></div>
+</div>
+<h4 style="color:var(--primary); margin:1.5rem 0 1rem;">📝 Тексттер жана Байланыштар</h4>
+<div class="input-group"><label>Мектептин аталышы</label><input type="text" id="setSchoolName" placeholder="№9 Мектеп"></div>
+<div class="input-group"><label>Башкы беттин аталышы (Hero Title)</label><input type="text" id="setHeroTitle" placeholder="🏫 А. Акматов атындагы №9 мектеп"></div>
+<div class="input-group"><label>Башкы беттин урааны (Hero Subtitle)</label><input type="text" id="setHeroSubtitle" placeholder="Сапаттуу билимдин булагы..."></div>
+<div class="input-group"><label>Телефон номери</label><input type="text" id="setPhone" placeholder="+996 777 00 27 72"></div>
+<div class="input-group"><label>Дарек</label><input type="text" id="setAddress" placeholder="Акматов көчөсү, 9"></div>
+<button class="btn-submit btn-success" onclick="saveSiteSettings()" data-i18n="btn_save_settings">💾 Өзгөрүүлөрдү сактоо жана колдонуу</button>
+<button class="btn-submit btn-danger" style="margin-top:0.5rem;" onclick="resetSiteSettings()" data-i18n="btn_reset_settings">♻️ Демейки абалга келтирүү</button>
+</div>
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- TEACHER MODAL -->
+<div class="modal" id="teacherModal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeTeacherModal()">&times;</button>
+<div class="modal-header"><img src="" alt="" id="modalTeacherImg"><h2 id="modalTeacherName"></h2><span class="modal-subject" id="modalTeacherSubject"></span></div>
+<div class="modal-body" id="modalTeacherBody"></div>
+</div>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-section"><h3><i class="fas fa-school"></i> <span data-i18n="school_name">№9 Мектеп</span></h3><p data-i18n="footer_school_full">А. Акматов атындагы орто мектеби</p><p data-i18n="footer_school_slogan">Сапаттуу билимдин булагы</p></div>
+<div class="footer-section"><h3><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact">Байланыш</span></h3><p><i class="fas fa-phone"></i> +996 (777) 00 27 72</p><p><i class="fab fa-whatsapp"></i> WhatsApp: +996 777 00 27 72</p><p><i class="fas fa-envelope"></i> school9@mail.kg</p></div>
+<div class="footer-section"><h3><i class="fas fa-clock"></i> <span data-i18n="footer_address">Дареги</span></h3><p data-i18n="footer_street">Акматов көчөсү, 9</p><p data-i18n="footer_city">Бишкек шаары</p><p data-i18n="footer_hours">Иш убактысы: Дүй-Жума 8:00-17:00</p></div>
+</div>
+<div class="footer-section" style="margin-top:2rem;">
+<h3><i class="fas fa-map-marked-alt"></i> <span data-i18n="footer_map">Мектептин жайгашкан жери (Карта)</span></h3>
+<div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2907.1234567890123!2d74.58888888888889!3d42.87777777777778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDUyJzQwLjAiTiA3NMKwMzUnMjAuMCJF!5e0!3m2!1sky!2skg!4v1234567890123!5m2!1sky!2skg" allowfullscreen="" loading="lazy"></iframe></div>
+</div>
+<div class="footer-bottom"><p>©️ 2026 <span data-i18n="footer_copyright">А. Акматов атындагы №9 орто мектеби. Бардык укуктар корголгон.</span></p></div>
+</div>
+</footer>
+
+<script>
+// ==================== TRANSLATIONS ====================
+const translations = {
+ky: {
+school_name: "№9 Мектеп", nav_home: "Башкы бет", nav_about: "Мектеп тууралуу", nav_achievements: "Жетишкендиктер", nav_teachers: "Мугалимдер", nav_clubs: "Кружоктор", nav_schedule: "Расписание", nav_best: "Мыкты окуучулар", nav_admission: "Кабыл алуу", nav_teacher_cabinet: "Мугалимдер кабинети", nav_admin: "Админка",
+hero_title: "🏫 А. Акматов атындагы №9 мектеп", hero_subtitle: "Сапаттуу билимдин булагы - Келечектин пайдубалы", btn_admission: "Кабыл алуу", btn_more: "Кененирээк",
+slide1_title: "Заманбап билим берүү", slide1_desc: "Биздин мектепте эң жогорку сапаттагы билим аласыз", slide2_title: "Тажрыйбалуу мугалимдер", slide2_desc: "Кесипкөй устаттар менен иштешибиз", slide3_title: "Спорт жана ден соолук", slide3_desc: "Дене тарбия жана спорттук ийгиликтер", slide4_title: "Чыгармачылык өнүгүү", slide4_desc: "Кружоктор жана кошумча ийримдер",
+feat_students: "800+ Окуучу", feat_students_desc: "Биздин мектепте 800дөн ашык окуучу билим алат", feat_teachers: "50+ Мугалим", feat_teachers_desc: "Жогорку квалификациялуу мугалимдер", feat_wins: "150+ Жеңиштер", feat_wins_desc: "Олимпиада жана конкурстардагы жеңиштер", feat_classes: "Заманбап Классстар", feat_classes_desc: "Компьютердик жана илимий лабораториялар",
+about_title: "Мектеп тууралуу", about_history_title: "Тарыхыбыз", about_history_desc: "Абдрахман Акматов атындагы №9 орто мектеп 1995-жылы негизделген. Мектепте 800дөн ашык окуучу билим алат. Мектеп заманбап технологиялар менен жабдылып, компьютердик класстар, китепкана жана спорт зал менен камсыздалган.", about_vision_title: "Көз карашыбыз", about_vision_desc: "Биздин көз карашыбыз — ар бир окуучунун жеке өзгөчөлүгүн эске алуу менен, алардын интеллектуалдык, руханий жана дене-бой жактан гармониялуу өнүгүүсүнө шарт түзүү. Биз келечектин жоопкерчиликтүү, билимдүү жана патриот жарандарын тарбиялоону максат кылабыз.",
+about_values_title: "💎 Баалуулуктарыбыз", val_1: "<strong>Билим</strong> — Ар бир окуучунун билим алууга болгон укугун коргоо жана сапаттуу билим берүү", val_2: "<strong>Урматтоо</strong> — Мугалимдерди, окуучуларды жана ата-энелерди урматтоо", val_3: "<strong>Ынтымак</strong> — Жамаатта ынтымак, достук жана колдоо атмосферасын түзүү", val_4: "<strong>Чыгармачылык</strong> — Ар бир окуучунун чыгармачылык потенциалын ачуу", val_5: "<strong>Жоопкерчилик</strong> — Өз аракеттерине жана сөздөрүнө жоопкерчиликтүү болууга үйрөтүү", val_6: "<strong>Мекенчилдик</strong> — Кыргызстандын тарыхын, маданиятын жана тилин сыйлоо",
+about_mission_title: "🎯 Миссиябыз", about_mission_desc: "Биздин миссиябыз — заманбап билим берүү стандарттарына ылайык, ар бир окуучуга дүйнөлүк деңгээлдеги билим берүү менен бирге, улуттук баалуулуктарды сактоо. Биз окуучуларыбызды критикалык ой жүгүртүүгө, көз карандысыз чечим чыгарууга, командалык иштөөгө жана коомго пайда алып келүүгө даярдайбыз. Мектебибиз ар бир баланын талантын ачып, аны келечекте ийгиликтүү инсан катары калыптандырууга умтулат. Биз билим берүүнү жөн гана сабак өтүү деп эмес, инсанды тарбиялоо деп түшүнөбүз.",
+ach_page_title: "🏆 Биздин жетишкендиктер", ach_page_subtitle: "Мектептин реалдуу ийгиликтери жана сыйлыктары", teachers_title: "Биздин мугалимдер", teachers_subtitle: "Кесипкөй жана тажрыйбалуу устаттар", clubs_title: "🎯 Кружоктор жана ийримдер", clubs_subtitle: "Кошумча билим алуу үчүн кружокторго катышыңыз", schedule_title: "Сабак расписаниеси", schedule_subtitle: "1-класстан 11-класска чейин", best_title: "🏆 Мыкты окуучуларыбыз", best_subtitle: "Биздин сыймыгыбыз - мыкты окуучулар",
+admission_title: "Кабыл алууга арыз", admission_subtitle: "Төмөнкү форманы толтуруңуз", admission_form_title: "Окуучу жөнүндө маалымат", form_name: "Аты-жөнү", form_pin: "Окуучунун PIN", form_class: "Классы", form_class_select: "Классты тандаңыз", form_family: "Үй-бүлөлүк абалы", form_family_select: "Тандаңыз", family_full: "Толук үй-бүлө", family_incomplete: "Толук эмес үй-бүлө", family_large: "Көп балалуу үй-бүлө", family_orphan: "Жетим бала", family_no_parents: "Ата-эненин камкордугусуз калган", form_phone: "Ата-эненин телефону", form_address: "Дареги", form_photo: "Окуучунун сүрөтү (3x4 см)", form_photo_hint: "JPG, PNG форматында, макс. 2MB", form_additional: "Кошумча маалымат", btn_submit: "Арыз жиберүү", contact_whatsapp: "Суроолор үчүн:",
+teacher_cabinet_title: "Мугалимдер кабинети", teacher_cabinet_subtitle: "Онлайн сабак өтүү жана пландарды башкаруу", teacher_login_title: "Системага кирүү", teacher_email: "Email", teacher_password: "Пароль", teacher_login_hint: "Демейки пароль: 1234", teacher_welcome_msg: "Кош келиңиз! Сиз онлайн режимде сабак өтө аласыз жана пландарыңызды көрө аласыз.", btn_logout: "Чыгуу", dashboard_subject: "Предметиңиз", dashboard_classes: "Сабак берген класстарыңыз", dashboard_hours: "Жумалык саат", dashboard_plans: "Сабак пландары / Темалар",
+admin_title: "Админ панел", admin_login_title: "Системага кирүү", btn_login: "Кирүү", admin_warning: "Эскертүү: Бардык өзгөрүүлөр браузерде сакталат. Мугалимдерди, окуучуларды жана расписаниени ушул жерден өзгөртсөңүз болот.", admin_tab_messages: "📨 Билдирүүлөр", admin_tab_teachers: "👨‍🏫 Мугалимдер", admin_tab_students: "🏆 Окуучулар", admin_tab_schedule: "📅 Расписание", admin_tab_docs: "📄 Документтер", admin_tab_settings: "⚙️ Сайтты тууралоо",
+admin_messages_title: "Формадан түшкөн арыздар", tbl_time: "Убакыт", tbl_name: "Аты-жөнү", tbl_pin: "PIN", tbl_class: "Класс", tbl_family: "Үй-бүлө", tbl_phone: "Телефон", tbl_action: "Иш-аракет", btn_clear_all: "🗑️ Баарын тазалоо", admin_teacher_add: "Мугалим кошуу / Оңдоо", btn_save: "💾 Сактоо", btn_clear: "❌ Тазалоо", admin_teachers_list: "Мугалимдер тизмеси", tbl_photo: "Сүрөт", tbl_subject: "Предмет", admin_student_add: "Мыкты окуучу кошуу / Оңдоо", admin_students_list: "Мыкты окуучулар тизмеси", admin_schedule_edit: "Расписаниени оңдоо", admin_class_select: "Классты тандаңыз:", btn_save_schedule: "💾 Расписаниени сактоо", admin_doc_upload: "Документ жүктөө", btn_upload: "📤 Жүктөө", admin_docs_list: "Жүктөлгөн документтер", tbl_format: "Форматы", tbl_size: "Көлөмү", tbl_date: "Күнү",
+admin_settings_title: "🎨 Сайтты тууралоо", btn_save_settings: "💾 Өзгөрүүлөрдү сактоо", btn_reset_settings: "♻️ Демейки абалга келтирүү",
+footer_school_full: "А. Акматов атындагы орто мектеби", footer_school_slogan: "Сапаттуу билимдин булагы", footer_contact: "Байланыш", footer_address: "Дареги", footer_street: "Акматов көчөсү, 9", footer_city: "Бишкек шаары", footer_hours: "Иш убактысы: Дүй-Жума 8:00-17:00", footer_map: "Мектептин жайгашкан жери (Карта)", footer_copyright: "А. Акматов атындагы №9 орто мектеби. Бардык укуктар корголгон."
+},
+ru: {
+school_name: "Школа №9", nav_home: "Главная", nav_about: "О школе", nav_achievements: "Достижения", nav_teachers: "Учителя", nav_clubs: "Кружки", nav_schedule: "Расписание", nav_best: "Лучшие ученики", nav_admission: "Приём", nav_teacher_cabinet: "Кабинет учителя", nav_admin: "Админка",
+hero_title: "🏫 Школа №9 им. А. Акматова", hero_subtitle: "Источник качественного образования - фундамент будущего", btn_admission: "Подать заявку", btn_more: "Подробнее",
+slide1_title: "Современное образование", slide1_desc: "Получите образование высшего качества в нашей школе", slide2_title: "Опытные учителя", slide2_desc: "Работаем с профессиональными наставниками", slide3_title: "Спорт и здоровье", slide3_desc: "Физическая культура и спортивные достижения", slide4_title: "Творческое развитие", slide4_desc: "Кружки и дополнительные секции",
+feat_students: "800+ Учеников", feat_students_desc: "Более 800 учеников получают образование в нашей школе", feat_teachers: "50+ Учителей", feat_teachers_desc: "Высококвалифицированные педагоги", feat_wins: "150+ Побед", feat_wins_desc: "Победы на олимпиадах и конкурсах", feat_classes: "Современные классы", feat_classes_desc: "Компьютерные и научные лаборатории",
+about_title: "О школе", about_history_title: "Наша история", about_history_desc: "Средняя школа №9 им. Абдрахмана Акматова основана в 1995 году. В школе обучается более 800 учеников. Школа оснащена современными технологиями, компьютерными классами, библиотекой и спортивным залом.", about_vision_title: "Наше видение", about_vision_desc: "Наше видение — создавая условия с учётом индивидуальных особенностей каждого ученика, обеспечить его гармоничное интеллектуальное, духовное и физическое развитие. Мы ставим своей целью воспитание ответственных, образованных и патриотичных граждан будущего.",
+about_values_title: "💎 Наши ценности", val_1: "<strong>Знание</strong> — Защита права каждого ученика на получение качественного образования", val_2: "<strong>Уважение</strong> — Уважение учителей, учеников и родителей", val_3: "<strong>Единство</strong> — Создание атмосферы сплочённости, дружбы и поддержки в коллективе", val_4: "<strong>Творчество</strong> — Раскрытие творческого потенциала каждого ученика", val_5: "<strong>Ответственность</strong> — Обучение ответственности за свои действия и слова", val_6: "<strong>Патриотизм</strong> — Уважение истории, культуры и языка Кыргызстана",
+about_mission_title: "🎯 Наша миссия", about_mission_desc: "Наша миссия — в соответствии с современными образовательными стандартами давать каждому ученику образование мирового уровня, сохраняя при этом национальные ценности. Мы готовим наших учеников к критическому мышлению, принятию независимых решений, командной работе и принесению пользы обществу. Наша школа стремится раскрыть талант каждого ребёнка и сформировать его как успешную личность в будущем. Мы понимаем образование не просто как проведение уроков, а как воспитание личности.",
+ach_page_title: "🏆 Наши достижения", ach_page_subtitle: "Реальные успехи и награды школы", teachers_title: "Наши учителя", teachers_subtitle: "Профессиональные и опытные наставники", clubs_title: "🎯 Кружки и секции", clubs_subtitle: "Присоединяйтесь к кружкам для дополнительного образования", schedule_title: "Расписание уроков", schedule_subtitle: "С 1 по 11 класс", best_title: "🏆 Наши лучшие ученики", best_subtitle: "Наша гордость - лучшие ученики",
+admission_title: "Заявление на приём", admission_subtitle: "Заполните форму ниже", admission_form_title: "Информация об ученике", form_name: "ФИО", form_pin: "PIN ученика", form_class: "Класс", form_class_select: "Выберите класс", form_family: "Семейное положение", form_family_select: "Выберите", family_full: "Полная семья", family_incomplete: "Неполная семья", family_large: "Многодетная семья", family_orphan: "Ребёнок-сирота", family_no_parents: "Оставшийся без попечения родителей", form_phone: "Телефон родителя", form_address: "Адрес", form_photo: "Фото ученика (3x4 см)", form_photo_hint: "Формат JPG, PNG, макс. 2МБ", form_additional: "Дополнительная информация", btn_submit: "Отправить заявку", contact_whatsapp: "По вопросам:",
+teacher_cabinet_title: "Кабинет учителя", teacher_cabinet_subtitle: "Проведение онлайн-уроков и управление планами", teacher_login_title: "Вход в систему", teacher_email: "Email", teacher_password: "Пароль", teacher_login_hint: "Пароль по умолчанию: 1234", teacher_welcome_msg: "Добро пожаловать! Вы можете проводить онлайн-уроки и просматривать свои планы.", btn_logout: "Выйти", dashboard_subject: "Ваш предмет", dashboard_classes: "Ваши классы", dashboard_hours: "Часов в неделю", dashboard_plans: "Планы уроков / Темы",
+admin_title: "Панель администратора", admin_login_title: "Вход в систему", btn_login: "Войти", admin_warning: "⚠️ Внимание: Все изменения сохраняются в браузере. Здесь вы можете редактировать учителей, учеников и расписание.", admin_tab_messages: "📨 Сообщения", admin_tab_teachers: "👨‍🏫 Учителя", admin_tab_students: "🏆 Ученики", admin_tab_schedule: "📅 Расписание", admin_tab_docs: "📄 Документы", admin_tab_settings: "⚙️ Настройки сайта",
+admin_messages_title: "Заявки из формы", tbl_time: "Время", tbl_name: "ФИО", tbl_pin: "PIN", tbl_class: "Класс", tbl_family: "Семья", tbl_phone: "Телефон", tbl_action: "Действие", btn_clear_all: "🗑️ Очистить всё", admin_teacher_add: "Добавить / Редактировать учителя", btn_save: "💾 Сохранить", btn_clear: "❌ Очистить", admin_teachers_list: "Список учителей", tbl_photo: "Фото", tbl_subject: "Предмет", admin_student_add: "Добавить / Редактировать лучшего ученика", admin_students_list: "Список лучших учеников", admin_schedule_edit: "Редактировать расписание", admin_class_select: "Выберите класс:", btn_save_schedule: "💾 Сохранить расписание", admin_doc_upload: "Загрузить документ", btn_upload: "📤 Загрузить", admin_docs_list: "Загруженные документы", tbl_format: "Формат", tbl_size: "Размер", tbl_date: "Дата",
+admin_settings_title: "🎨 Настройки сайта", btn_save_settings: "💾 Сохранить изменения", btn_reset_settings: "♻️ Сбросить настройки",
+footer_school_full: "Средняя школа им. А. Акматова", footer_school_slogan: "Источник качественного образования", footer_contact: "Контакты", footer_address: "Адрес", footer_street: "ул. Акматова, 9", footer_city: "г. Бишкек", footer_hours: "Режим работы: Пн-Пт 8:00-17:00", footer_map: "Местоположение школы (Карта)", footer_copyright: "Средняя школа №9 им. А. Акматова. Все права защищены."
+}
+};
+
+// ==================== ACHIEVEMENTS DATA ====================
+const achievementsData = {
+ky: [
+{ img: "https://kyrgyzmedia.kg/wp-content/uploads/2022/12/IMG_20221206_150831_226.jpg", title: "🏅 Республикалык олимпиада", desc: "2025-жылы республикалык математика олимпиадасында 12 окуучубуз байгелүү орундарга ээ болду. Алардын ичинен 3 окуучу I даражадагы дипломго татыктуу болду.", badge: "12 байге" },
+{ img: "https://oshsu.kg/public/storage/uploads/JLA04MWwOSgFasEHIwP7pnZvwzu8Jx5LaFCkHrlT.jpeg", title: "🥇 ОРТ алтын сертификаттары", desc: "2024-2025-окуу жылында биздин 45 бүтүрүүчүбүз Жалпы республикалык тестирлөөдөн (ОРТ) алтын сертификат алышты. Бул мектептин тарыхындагы эң жогорку көрсөткүч.", badge: "45 алтын" },
+{ img: "https://kabar.kg/media/images/WhatsApp_Image_2026-01-09_at__DPIILCb.max-1920x1080.format-webp.webp", title: "⚽ Спорттук жеңиштер", desc: "Мектептин футбол, волейбол жана баскетбол командалары шаардык жана облустук мелдештерде 30дан ашык жолу жеңишке жетишти. Биздин окуучулар спорттун ар кандай түрлөрү боюнча активдүү катышат.", badge: "30+ кубок" },
+{ img: "https://naq.media/wp-content/uploads/2025/05/img-70888-18859.png", title: "🎵 Чыгармачылык конкурстар", desc: "Биздин окуучулар «Кыргызстандын үнү», «Жаш таланттар» жана башка республикалык чыгармачылык конкурстарында байгелүү орундарды ээлешет. Комуз, ыр жана бий боюнча ансамблибиз белгилүү.", badge: "20+ сыйлык" },
+{ img: "https://manas.edu.kg/images/engineering/chemical_engineering/chemeng_general.jpg", title: "🔬 Илимий долбоорлор", desc: "Окуучуларыбыз илимий-изилдөө конференцияларында активдүү катышып, физика, химия жана биология багыттарында инновациялык долбоорлорун сунушташат. 2025-жылы 8 долбоор республикалык деңгээлде бааланды.", badge: "8 долбоор" },
+{ img: "https://egov.kg/api/v1/attachments/98399/cec8befc-1e56-45cc-b59f-9b48c3798a9e", title: "💻 IT жана программалоо", desc: "Мектептин IT кружогуна катышкан окуучулар улуттук жана эл аралык программалоо мелдештеринде ийгиликтүү катышууда. Биздин окуучулар веб-иштеп чыгуу жана робототехника боюнча билимдерин өнүктүрүшүүдө.", badge: "15+ байге" }
+],
+ru: [
+{ img: "https://kyrgyzmedia.kg/wp-content/uploads/2022/12/IMG_20221206_150831_226.jpg", title: "🏅 Республиканская олимпиада", desc: "В 2025 году 12 наших учеников заняли призовые места на республиканской олимпиаде по математике. Из них 3 ученика удостоены диплома I степени.", badge: "12 призов" },
+{ img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600", title: "🥇 Золотые сертификаты ОРТ", desc: "В 2024-2025 учебном году 45 наших выпускников получили золотые сертификаты по Общереспубликанскому тестированию (ОРТ). Это самый высокий показатель в истории школы.", badge: "45 золотых" },
+{ img: "https://kabar.kg/media/images/WhatsApp_Image_2026-01-09_at__DPIILCb.max-1920x1080.format-webp.webp", title: "⚽ Спортивные победы", desc: "Команды школы по футболу, волейболу и баскетболу более 30 раз побеждали в городских и областных соревнованиях. Наши ученики активно участвуют в различных видах спорта.", badge: "30+ кубков" },
+{ img: "https://naq.media/wp-content/uploads/2025/05/img-70888-18859.png", title: "🎵 Творческие конкурсы", desc: "Наши ученики занимают призовые места на республиканских творческих конкурсах «Голос Кыргызстана», «Юные таланты» и других. Наш ансамбль по комузу, песне и танцу широко известен.", badge: "20+ наград" },
+{ img: "https://manas.edu.kg/images/engineering/chemical_engineering/chemeng_general.jpg", title: "🔬 Научные проекты", desc: "Наши ученики активно участвуют в научно-исследовательских конференциях, представляя инновационные проекты по физике, химии и биологии. В 2025 году 8 проектов были оценены на республиканском уровне.", badge: "8 проектов" },
+{ img: "https://egov.kg/api/v1/attachments/98399/cec8befc-1e56-45cc-b59f-9b48c3798a9e", title: "💻 IT и программирование", desc: "Ученики, посещающие IT-кружок школы, успешно участвуют в национальных и международных соревнованиях по программированию. Наши ученики развивают знания в области веб-разработки и робототехники.", badge: "15+ призов" }
+]
+};
+
+// ==================== TEACHERS DATA ====================
+const defaultTeachers = [
+{ id: 1, name: "Турдукулов Сабыр", subject: "Директор", img: "сабыр.PNG", email: "sabyr.turdukulov@school9.kg", password: "1234", experience: "25 жыл", education: "Жогорку билим, КМУ", phone: "+996 700 123 456", category: "Жогорку категория", achievements: "Кыргыз Республикасынын эмгек сиңирген мугалими", classes: ["11-А", "11-Б"], hours: 18, plans: ["Мектеп башкаруу", "Педагогикалык кеңешме", "Мугалимдердин квалификациясын жогорулатуу"] },
+{ id: 2, name: "Алишаева Адина", subject: "Завуч / Математика", img: "аа.jpeg", email: "adina.alishaeva@school9.kg", password: "1234", experience: "18 жыл", education: "Жогорку билим, КПУ", phone: "+996 700 234 567", category: "Жогорку категория", achievements: "Эл агартуунун отличниги", classes: ["10-А", "11-А", "11-Б"], hours: 24, plans: ["Алгебра: Квадраттык теңдемелер", "Геометрия: Векторлор", "ОРТга даярдык"] },
+{ id: 3, name: "Тургунбаева Акылай", subject: "Физика", img: "акылай.jpeg", email: "akylay.turgunbaeva@school9.kg", password: "1234", experience: "15 жыл", education: "Жогорку билим, КТУ", phone: "+996 700 345 678", category: "Биринчи категория", achievements: "Олимпиада жеңүүчүлөрүнүн устаты", classes: ["8-А", "9-А", "10-А"], hours: 20, plans: ["Механика: Ньютон мыйзамдары", "Электр динамикасы", "Оптика"] },
+{ id: 4, name: "Карыбек кызы Асылзат", subject: "Кыргыз тили", img: "асылзат.jpeg", email: "asylzat.karybek@school9.kg", password: "1234", experience: "12 жыл", education: "Жогорку билим, КНУ", phone: "+996 700 456 789", category: "Биринчи категория", achievements: "Республикалык конкурс жеңүүчүсү", classes: ["5-А", "5-Б", "6-А", "7-А"], hours: 26, plans: ["Синтаксис: Жөнөкөй сүйлөм", "Чыгармаларды талдоо", "Кыргыз адабиятынын тарыхы"] },
+{ id: 5, name: "Бекболот кызы Нургиза", subject: "Орус тили", img: "нургиза.jpeg", email: "nurgiza.bekbolot@school9.kg", password: "1234", experience: "20 жыл", education: "Жогорку билим, КРСУ", phone: "+996 700 567 890", category: "Жогорку категория", achievements: "Эл агартуунун отличниги", classes: ["5-А", "6-А", "7-Б", "8-А"], hours: 24, plans: ["Грамматика: Падежтер", "Сүйлөм мүчөлөрү", "Көркөм окуу"] },
+{ id: 6, name: "Шарипова Айсалкын", subject: "Англис тили", img: "айсалкын.jpeg", email: "aisalkyn.sharipova@school9.kg", password: "1234", experience: "10 жыл", education: "Жогорку билим, КДКУ", phone: "+996 700 678 901", category: "Биринчи категория", achievements: "IELTS сертификатынын ээси", classes: ["5-А", "6-Б", "9-А", "10-А"], hours: 22, plans: ["Present Simple/Continuous", "Modal verbs", "Reading comprehension"] },
+{ id: 7, name: "Мунажидинова Адина", subject: "Тарых", img: "адина.jpeg", email: "adina.munajidinova@school9.kg", password: "1234", experience: "14 жыл", education: "Жогорку билим, КНУ", phone: "+996 700 789 012", category: "Биринчи категория", achievements: "Тарых илимдеринин кандидаты", classes: ["6-А", "7-А", "8-Б", "9-А"], hours: 20, plans: ["Кыргызстандын орто кылымдардагы тарыхы", "Жаңы доор", "Дүйнөлүк тарых"] },
+{ id: 8, name: "Адилетова Аяна", subject: "Биология", img: "аяна.jpeg", email: "ayana.adiletova@school9.kg", password: "1234", experience: "8 жыл", education: "Жогорку билим, КММА", phone: "+996 700 890 123", category: "Экинчи категория", achievements: "Экология боюнча эксперт", classes: ["6-А", "7-А", "8-А", "9-Б"], hours: 22, plans: ["Өсүмдүктөр дүйнөсү", "Адам анатомиясы", "Генетиканын негиздери"] },
+{ id: 9, name: "Садирова Нуриза", subject: "Химия", img: "нуриза.jpeg", email: "nuriza.sadirova@school9.kg", password: "1234", experience: "16 жыл", education: "Жогорку билим, КТУ", phone: "+996 700 901 234", category: "Жогорку категория", achievements: "Химия олимпиадасынын жеңүүчүсү", classes: ["8-А", "9-А", "10-А", "11-А"], hours: 24, plans: ["Органикалык химия", "Реакция теңдемелери", "Эригичтик"] },
+{ id: 10, name: "Эгембердиева Аяна", subject: "География", img: "ff.jpeg", email: "ayana.egemberdieva@school9.kg", password: "1234", experience: "11 жыл", education: "Жогорку билим, КНУ", phone: "+996 701 012 345", category: "Биринчи категория", achievements: "Географиялык коомдун мүчөсү", classes: ["6-А", "7-Б", "8-А", "9-А"], hours: 20, plans: ["Кыргызстандын физикалык географиясы", "Климат", "Дүйнө өлкөлөрү"] },
+{ id: 11, name: "Абылгазы кызы Сезим", subject: "Дене тарбия", img: "сезим.jpeg", email: "sezim.abylgazy@school9.kg", password: "1234", experience: "9 жыл", education: "Жогорку билим, КДенеТА", phone: "+996 701 123 456", category: "Биринчи категория", achievements: "Спорт чебери", classes: ["5-11 класстар"], hours: 30, plans: ["Жеңил атлетика", "Волейбол", "Баскетбол"] },
+{ id: 12, name: "Абдикалилова Назима", subject: "Музыка", img: "назима.jpeg", email: "nazima.abdikalilova@school9.kg", password: "1234", experience: "13 жыл", education: "Жогорку билим, КМКМИ", phone: "+996 701 234 567", category: "Биринчи категория", achievements: "Комузчу, аткаруучу", classes: ["1-4 класстар", "Комуз кружогу"], hours: 24, plans: ["Нота сабаты", "Кыргыз эл күүлөрү", "Хор"] },
+{ id: 13, name: "Кыргызбаева Сайкал", subject: "Информатика", img: "сайкал.jpeg", email: "saikal.kyrgyzbaeva@school9.kg", password: "1234", experience: "7 жыл", education: "Жогорку билим, КТУ", phone: "+996 701 345 678", category: "Экинчи категория", achievements: "Программалоо боюнча адис", classes: ["5-А", "6-А", "9-А", "10-А", "11-А"], hours: 26, plans: ["Алгоритмдер", "Python программалоо", "Web дизайн"] },
+{ id: 14, name: "Мундузбаева Айжан", subject: "Көркөм эмгек", img: "айжан.jpeg", email: "aizhan.munduzbaeva@school9.kg", password: "1234", experience: "10 жыл", education: "Жогорку билим, КСУ", phone: "+996 701 456 789", category: "Биринчи категория", achievements: "Сүрөтчү, дизайнер", classes: ["1-5 класстар"], hours: 24, plans: ["Сүрөт тартуу", "Аппликация", "Колдонмо өнөр"] },
+{ id: 15, name: "Алмазбек кызы Аяна", subject: "Башталгыч класс", img: "ааа.jpeg", email: "ayana.almazbek@school9.kg", password: "1234", experience: "6 жыл", education: "Жогорку билим, КПУ", phone: "+996 701 567 890", category: "Экинчи категория", achievements: "Мыкты башталгыч класс мугалими", classes: ["1-А", "2-А", "3-А", "4-А"], hours: 28, plans: ["Кыргыз тили", "Математика", "Дүйнө таануу"] }
+];
+
+const defaultStudents = [
+{id: 1, name: "Алиева Айгүл", class: "11-класс", achievement: "Республикалык олимпиада жеңүүчүсү", img: "https://via.placeholder.com/300x400/004a99/ffffff?text=Айгүл"},
+{id: 2, name: "Усенов Дастан", class: "10-класс", achievement: "Эл аралык конкурс 1-орун", img: "https://via.placeholder.com/300x400/ffcc00/0a2a44?text=Дастан"},
+{id: 3, name: "Ибраимова Салтанат", class: "9-класс", achievement: "Алтын сертификат ээси", img: "https://via.placeholder.com/300x400/004a99/ffffff?text=Салтанат"},
+{id: 4, name: "Кенжебаев Эрлан", class: "11-класс", achievement: "Спорт боюнча чемпион", img: "https://via.placeholder.com/300x400/ffcc00/0a2a44?text=Эрлан"},
+{id: 5, name: "Садырова Аяна", class: "8-класс", achievement: "Чыгармачылык конкурс жеңүүчүсү", img: "https://via.placeholder.com/300x400/004a99/ffffff?text=Аяна"},
+{id: 6, name: "Асанов Тимур", class: "10-класс", achievement: "Математика олимпиадасы 1-орун", img: "https://via.placeholder.com/300x400/ffcc00/0a2a44?text=Тимур"}
+];
+
+const defaultSchedule = {
+"1-класс": { "Дүйшөмбү": ["Кырг. тили", "Математика", "Дүйнө таануу", "—", "—", "—", "—", "—"], "Шейшемби": ["Орус тили", "Математика", "Дене тарбия", "—", "—", "—", "—", "—"], "Шаршемби": ["Кырг. тили", "Математика", "Музыка", "—", "—", "—", "—", "—"], "Бейшемби": ["Орус тили", "Математика", "Дүйнө таануу", "—", "—", "—", "—", "—"], "Жума": ["Кырг. тили", "Математика", "Көркөм эмгек", "—", "—", "—", "—", "—"] },
+"2-класс": { "Дүйшөмбү": ["Кырг. тили", "Математика", "Англис тили", "—", "—", "—", "—", "—"], "Шейшемби": ["Орус тили", "Математика", "Дене тарбия", "—", "—", "—", "—", "—"], "Шаршемби": ["Кырг. тили", "Математика", "Музыка", "—", "—", "—", "—", "—"], "Бейшемби": ["Орус тили", "Математика", "Дүйнө таануу", "—", "—", "—", "—", "—"], "Жума": ["Кырг. тили", "Математика", "Көркөм эмгек", "—", "—", "—", "—", "—"] },
+"3-класс": { "Дүйшөмбү": ["Кырг. тили", "Математика", "Орус тили", "—", "—", "—", "—", "—"], "Шейшемби": ["Математика", "Кырг. тили", "Дене тарбия", "—", "—", "—", "—", "—"], "Шаршемби": ["Орус тили", "Математика", "Музыка", "—", "—", "—", "—", "—"], "Бейшемби": ["Кырг. тили", "Математика", "Дүйнө таануу", "—", "—", "—", "—", "—"], "Жума": ["Орус тили", "Математика", "Англис тили", "—", "—", "—", "—", "—"] },
+"4-класс": { "Дүйшөмбү": ["Кырг. тили", "Математика", "Орус тили", "Дүйнө таануу", "—", "—", "—", "—"], "Шейшемби": ["Математика", "Кырг. тили", "Дене тарбия", "Музыка", "—", "—", "—", "—"], "Шаршемби": ["Орус тили", "Математика", "Англис тили", "Дүйнө таануу", "—", "—", "—", "—"], "Бейшемби": ["Кырг. тили", "Математика", "Орус тили", "Тарых", "—", "—", "—", "—"], "Жума": ["Орус тили", "Математика", "Англис тили", "Музыка", "—", "—", "—", "—"] },
+"5-класс": { "Дүйшөмбү": ["Кырг. тили", "Математика", "Тарых", "Биология", "—", "—", "—", "—"], "Шейшемби": ["Орус тили", "Физика", "География", "Дене тарбия", "—", "—", "—", "—"], "Шаршемби": ["Математика", "Тарых", "Англис тили", "Музыка", "—", "—", "—", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "—", "—", "—", "—"], "Жума": ["Орус тили", "Физика", "Англис тили", "Көркөм эмгек", "—", "—", "—", "—"] },
+"6-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "—", "—", "—", "—"], "Шейшемби": ["Орус тили", "Физика", "География", "Дене тарбия", "—", "—", "—", "—"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "—", "—", "—", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "—", "—", "—", "—"], "Жума": ["Орус тили", "Физика", "Англис тили", "Көркөм эмгек", "—", "—", "—", "—"] },
+"7-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "Англис тили", "—", "—", "—"], "Шейшемби": ["Орус тили", "Физика", "Химия", "Дене тарбия", "Кырг. тили", "—", "—", "—"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "Орус тили", "—", "—", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "Алгебра", "—", "—", "—"], "Жума": ["Орус тили", "Физика", "Англис тили", "Көркөм эмгек", "Тарых", "—", "—", "—"] },
+"8-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "Англис тили", "Физика", "—", "—"], "Шейшемби": ["Орус тили", "Геометрия", "Химия", "Дене тарбия", "Кырг. тили", "География", "—", "—"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "Орус тили", "Физика", "—", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "Алгебра", "Химия", "—", "—"], "Жума": ["Орус тили", "Геометрия", "Англис тили", "Көркөм эмгек", "Тарых", "Физика", "—", "—"] },
+"9-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "Англис тили", "Физика", "Химия", "—"], "Шейшемби": ["Орус тили", "Геометрия", "Химия", "Дене тарбия", "Кырг. тили", "География", "Англис тили", "—"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "Орус тили", "Физика", "Биология", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "Алгебра", "Химия", "Тарых", "—"], "Жума": ["Орус тили", "Геометрия", "Англис тили", "Көркөм эмгек", "Тарых", "Физика", "Дене тарбия", "—"] },
+"10-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "Англис тили", "Физика", "Химия", "География"], "Шейшемби": ["Орус тили", "Геометрия", "Химия", "Дене тарбия", "Кырг. тили", "Англис тили", "Физика", "—"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "Орус тили", "Биология", "География", "—"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "Алгебра", "Химия", "Тарых", "—"], "Жума": ["Орус тили", "Геометрия", "Англис тили", "Көркөм эмгек", "Тарых", "Физика", "Дене тарбия", "—"] },
+"11-класс": { "Дүйшөмбү": ["Кырг. тили", "Алгебра", "Тарых", "Биология", "Англис тили", "Физика", "Химия", "География"], "Шейшемби": ["Орус тили", "Геометрия", "Химия", "Дене тарбия", "Кырг. тили", "Англис тили", "Физика", "Информатика"], "Шаршемби": ["Алгебра", "Тарых", "Англис тили", "Музыка", "Орус тили", "Биология", "География", "Дене тарбия"], "Бейшемби": ["Кырг. тили", "Биология", "Дене тарбия", "География", "Алгебра", "Химия", "Тарых", "Англис тили"], "Жума": ["Орус тили", "Геометрия", "Англис тили", "Көркөм эмгек", "Тарых", "Физика", "Дене тарбия", "Информатика"] }
+};
+
+function initData() {
+    let teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]');
+    // Эски localStorage маалыматтарда пароль жок болсо, жаңыртуу
+    if(teachers.length > 0 && teachers[0].password === undefined) {
+        teachers = defaultTeachers;
+        localStorage.setItem('school_teachers', JSON.stringify(teachers));
+    } else if(!localStorage.getItem('school_teachers')) {
+        localStorage.setItem('school_teachers', JSON.stringify(defaultTeachers));
+    }
+    if(!localStorage.getItem('school_students')) localStorage.setItem('school_students', JSON.stringify(defaultStudents));
+    if(!localStorage.getItem('school_schedules')) localStorage.setItem('school_schedules', JSON.stringify(defaultSchedule));
+}
+initData();
+
+// ==================== BURGER MENU ====================
+function toggleNav() { document.getElementById('mainNav').classList.toggle('open'); document.getElementById('burger').classList.toggle('active'); document.getElementById('navOverlay').classList.toggle('active'); }
+function closeNav() { document.getElementById('mainNav').classList.remove('open'); document.getElementById('burger').classList.remove('active'); document.getElementById('navOverlay').classList.remove('active'); }
+
+// ==================== LANGUAGE SWITCH ====================
+let currentLang = localStorage.getItem('school_lang') || 'ky';
+function applyLanguage(lang) {
+    document.documentElement.lang = lang; currentLang = lang; localStorage.setItem('school_lang', lang);
+    const langToggle = document.getElementById('langToggle'); const mobileLangToggle = document.getElementById('mobileLangToggle');
+    const toggleText = lang === 'ky' ? '🇷🇺 RU' : '🇰🇬 KY'; const toggleTitle = lang === 'ky' ? 'Орусчага өтүү' : 'Кыргызчага өтүү';
+    if(langToggle) { langToggle.textContent = toggleText; langToggle.title = toggleTitle; }
+    if(mobileLangToggle) { mobileLangToggle.textContent = toggleText; mobileLangToggle.title = toggleTitle; }
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(translations[lang][key]) {
+            if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {} 
+            else {
+                if(translations[lang][key].includes('<br>') || translations[lang][key].includes('<strong>')) el.innerHTML = translations[lang][key];
+                else el.textContent = translations[lang][key];
+            }
+        }
+    });
+    document.querySelectorAll('select option[data-i18n]').forEach(opt => { const key = opt.getAttribute('data-i18n'); if(translations[lang][key]) opt.textContent = translations[lang][key]; });
+    renderTeachers(); renderBestStudents(); renderAchievements(); renderClubs(); initScheduleButtons();
+}
+document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'ky' ? 'ru' : 'ky'));
+document.getElementById('mobileLangToggle').addEventListener('click', () => applyLanguage(currentLang === 'ky' ? 'ru' : 'ky'));
+applyLanguage(currentLang);
+
+// ==================== DARK MODE ====================
+const themeToggle = document.getElementById('themeToggle'); const themeIcon = themeToggle.querySelector('i');
+if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); }
+themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) { document.documentElement.removeAttribute('data-theme'); themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon'); localStorage.setItem('theme', 'light'); } 
+    else { document.documentElement.setAttribute('data-theme', 'dark'); themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); localStorage.setItem('theme', 'dark'); }
+});
+
+// ==================== SLIDER ====================
+let currentSlide = 0; const slides = document.querySelectorAll('.slide'); const totalSlides = slides.length;
+function initSlider() {
+    const controls = document.getElementById('sliderControls');
+    for (let i = 0; i < totalSlides; i++) { const dot = document.createElement('div'); dot.className = 'slider-dot' + (i === 0 ? ' active' : ''); dot.onclick = () => goToSlide(i); controls.appendChild(dot); }
+    setInterval(() => changeSlide(1), 5000);
+}
+function changeSlide(direction) { currentSlide = (currentSlide + direction + totalSlides) % totalSlides; updateSlider(); }
+function goToSlide(index) { currentSlide = index; updateSlider(); }
+function updateSlider() { document.getElementById('sliderContainer').style.transform = `translateX(-${currentSlide * 100}%)`; document.querySelectorAll('.slider-dot').forEach((dot, i) => dot.classList.toggle('active', i === currentSlide)); }
+
+// ==================== TEACHERS ====================
+function renderTeachers() {
+    const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); const teachersGrid = document.getElementById('teachersGrid'); teachersGrid.innerHTML = '';
+    teachers.forEach(t => {
+        const card = document.createElement('div'); card.className = 'teacher-card'; card.onclick = () => openTeacherModal(t);
+        card.innerHTML = `<img src="${t.img}" alt="${t.name}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'"><div class="teacher-info"><h3>${t.name}</h3><span class="subject-badge">${t.subject}</span></div>`;
+        teachersGrid.appendChild(card);
+    });
+}
+renderTeachers();
+
+// ==================== TEACHER MODAL ====================
+function openTeacherModal(teacher) {
+    document.getElementById('modalTeacherImg').src = teacher.img; document.getElementById('modalTeacherImg').alt = teacher.name;
+    document.getElementById('modalTeacherName').textContent = teacher.name; document.getElementById('modalTeacherSubject').textContent = teacher.subject;
+    const body = document.getElementById('modalTeacherBody');
+    const labels = currentLang === 'ky' ? { exp: 'Стажы', edu: 'Билими', cat: 'Категориясы', email: 'Email', phone: 'Телефон', ach: 'Жетишкендиктери' } : { exp: 'Стаж', edu: 'Образование', cat: 'Категория', email: 'Email', phone: 'Телефон', ach: 'Достижения' };
+    body.innerHTML = `
+    <div class="modal-info-row"><i class="fas fa-briefcase"></i><div><span class="info-label">${labels.exp}</span><span class="info-value">${teacher.experience}</span></div></div>
+    <div class="modal-info-row"><i class="fas fa-graduation-cap"></i><div><span class="info-label">${labels.edu}</span><span class="info-value">${teacher.education}</span></div></div>
+    <div class="modal-info-row"><i class="fas fa-award"></i><div><span class="info-label">${labels.cat}</span><span class="info-value">${teacher.category}</span></div></div>
+    <div class="modal-info-row"><i class="fas fa-envelope"></i><div><span class="info-label">${labels.email}</span><span class="info-value">${teacher.email}</span></div></div>
+    <div class="modal-info-row"><i class="fas fa-phone"></i><div><span class="info-label">${labels.phone}</span><span class="info-value">${teacher.phone}</span></div></div>
+    <div class="modal-info-row"><i class="fas fa-trophy"></i><div><span class="info-label">${labels.ach}</span><span class="info-value">${teacher.achievements}</span></div></div>`;
+    document.getElementById('teacherModal').classList.add('active'); document.body.style.overflow = 'hidden';
+}
+function closeTeacherModal() { document.getElementById('teacherModal').classList.remove('active'); document.body.style.overflow = 'auto'; }
+document.getElementById('teacherModal').addEventListener('click', function(e) { if (e.target === this) closeTeacherModal(); });
+
+// ==================== CLUBS ====================
+function renderClubs() {
+    const clubsGrid = document.getElementById('clubsGrid'); clubsGrid.innerHTML = ''; const isKy = currentLang === 'ky';
+    const clubs = [
+        { name: isKy ? "Орус тили" : "Русский язык", icon: "fa-language", description: isKy ? "Орус тилин тереңдетип окутуу." : "Углублённое изучение русского языка.", schedule: [{ day: isKy ? "Дүйшөмбү" : "Понедельник", time: "15:00 - 16:30", room: "205", teacher: "Бекболот кызы Н." }, { day: isKy ? "Шаршемби" : "Среда", time: "15:00 - 16:30", room: "205", teacher: "Бекболот кызы Н." }] },
+        { name: isKy ? "Англис тили" : "Английский язык", icon: "fa-globe", description: isKy ? "Англис тилин үйрөнүү жана сүйлөшүү практикасы." : "Изучение и разговорная практика английского языка.", schedule: [{ day: isKy ? "Шейшемби" : "Вторник", time: "15:00 - 16:30", room: "210", teacher: "Шарипова А." }, { day: isKy ? "Бейшемби" : "Четверг", time: "15:00 - 16:30", room: "210", teacher: "Шарипова А." }] },
+        { name: "Комуз", icon: "fa-music", description: isKy ? "Кыргыз эл аспабы — комузда ойноону үйрөнүү." : "Обучение игре на кыргызском народном инструменте — комузе.", schedule: [{ day: isKy ? "Дүйшөмбү" : "Понедельник", time: "16:00 - 17:30", room: isKy ? "Музыка классы" : "Муз. класс", teacher: "Абдикалилова Н." }] },
+        { name: isKy ? "Математика" : "Математика", icon: "fa-calculator", description: isKy ? "Математика боюнча олимпиадага даярдануу." : "Подготовка к олимпиадам по математике.", schedule: [{ day: isKy ? "Дүйшөмбү" : "Понедельник", time: "15:00 - 17:00", room: "301", teacher: "Алишаева А." }] },
+        { name: isKy ? "ОРТга даярдануу" : "Подготовка к ОРТ", icon: "fa-book-reader", description: isKy ? "ОРТ тесттерине комплексдүү даярдануу." : "Комплексная подготовка к тестам ОРТ.", schedule: [{ day: isKy ? "Шейшемби" : "Вторник", time: "15:00 - 17:00", room: "302", teacher: "Карыбек кызы А." }] },
+        { name: isKy ? "Робототехника" : "Робототехника", icon: "fa-robot", description: isKy ? "Роботторду курастыруу жана программалоо." : "Сборка и программирование роботов.", schedule: [{ day: isKy ? "Шейшемби" : "Вторник", time: "15:30 - 17:00", room: "401", teacher: "Кыргызбаева С." }] },
+        { name: isKy ? "Сүрөт жана дизайн" : "Рисование и дизайн", icon: "fa-palette", description: isKy ? "Сүрөт тартуу, живопись жана графикалык дизайн." : "Рисование, живопись и графический дизайн.", schedule: [{ day: isKy ? "Шаршемби" : "Среда", time: "15:00 - 16:30", room: "105", teacher: "Мундузбаева А." }] },
+        { name: isKy ? "Футбол" : "Футбол", icon: "fa-futbol", description: isKy ? "Футбол боюнча машыгуулар." : "Тренировки по футболу.", schedule: [{ day: isKy ? "Дүйшөмбү" : "Понедельник", time: "16:00 - 17:30", room: isKy ? "Спорт зал" : "Спортзал", teacher: "Абылгазы кызы С." }] }
+    ];
+    clubs.forEach(club => {
+        const card = document.createElement('div'); card.className = 'club-card'; let scheduleRows = '';
+        club.schedule.forEach(s => { scheduleRows += `<tr><td><strong>${s.day}</strong></td><td>${s.time}</td><td>${s.room}</td><td>${s.teacher}</td></tr>`; });
+        const schedLabel = isKy ? 'Расписание' : 'Расписание'; const dayLabel = isKy ? 'Күн' : 'День'; const timeLabel = isKy ? 'Убакыт' : 'Время'; const roomLabel = isKy ? 'Кабинет' : 'Кабинет'; const teacherLabel = isKy ? 'Мугалим' : 'Учитель';
+        card.innerHTML = `<div class="club-header"><i class="fas ${club.icon}"></i><h3>${club.name}</h3><p>${club.description}</p></div><div class="club-body"><h4><i class="fas fa-calendar-alt"></i> ${schedLabel}</h4><table class="club-schedule-table"><thead><tr><th>${dayLabel}</th><th>${timeLabel}</th><th>${roomLabel}</th><th>${teacherLabel}</th></tr></thead><tbody>${scheduleRows}</tbody></table></div>`;
+        clubsGrid.appendChild(card);
+    });
+}
+renderClubs();
+
+// ==================== ACHIEVEMENTS ====================
+function renderAchievements() {
+    const grid = document.getElementById('achievementsGrid'); grid.innerHTML = ''; const data = achievementsData[currentLang] || achievementsData.ky;
+    data.forEach(ach => { const card = document.createElement('div'); card.className = 'achievement-card'; card.innerHTML = `<img src="${ach.img}" alt="${ach.title}" onerror="this.src='https://via.placeholder.com/600x220/004a99/ffffff?text=Image'"><div class="achievement-card-body"><h3>${ach.title}</h3><p>${ach.desc}</p><span class="ach-badge">${ach.badge}</span></div>`; grid.appendChild(card); });
+}
+renderAchievements();
+
+// ==================== BEST STUDENTS ====================
+function renderBestStudents() {
+    const students = JSON.parse(localStorage.getItem('school_students') || '[]'); const bestStudentsGrid = document.getElementById('bestStudentsGrid'); bestStudentsGrid.innerHTML = '';
+    students.forEach((student, index) => { const card = document.createElement('div'); card.className = 'best-student-card'; card.innerHTML = `<img src="${student.img}" alt="${student.name}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'"><div class="badge">🏆 #${index + 1}</div><h3>${student.name}</h3><p><strong>${student.class}</strong></p><p>${student.achievement}</p>`; bestStudentsGrid.appendChild(card); });
+}
+renderBestStudents();
+
+// ==================== SCHEDULE ====================
+function showSchedule(className) {
+    const schedules = JSON.parse(localStorage.getItem('school_schedules') || '{}'); const data = schedules[className]; if (!data) return;
+    const daysKy = ["Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума"]; const daysRu = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"]; const days = currentLang === 'ky' ? daysKy : daysRu; const lessonCount = 8;
+    let html = `<h3 class="schedule-title">${className} ${currentLang === 'ky' ? 'расписаниеси' : 'расписание'}</h3><div class="schedule-wrapper"><table class="schedule-table-modern"><thead><tr><th>${currentLang === 'ky' ? 'Сабак №' : 'Урок №'}</th>`;
+    days.forEach(day => { html += `<th>${day}</th>`; }); html += `</tr></thead><tbody>`;
+    for (let lesson = 0; lesson < lessonCount; lesson++) {
+        html += `<tr><td>${lesson + 1}</td>`;
+        days.forEach((day, idx) => { const dayKy = daysKy[idx]; let subject = data[dayKy] ? data[dayKy][lesson] : "—"; if (subject === "Эс алуу" || subject === "Перемена" || subject === "" || subject === "—") subject = "—"; html += `<td${subject === "—" ? ' style="color:#999;font-size:1.2rem;"' : ''}>${subject}</td>`; });
+        html += `</tr>`;
+    }
+    html += `</tbody></table></div>`; document.getElementById('scheduleDisplay').innerHTML = html;
+}
+function initScheduleButtons() {
+    const container = document.getElementById('classButtons'); container.innerHTML = '';
+    for (let i = 1; i <= 11; i++) { const btn = document.createElement('button'); btn.textContent = `${i}-${currentLang === 'ky' ? 'класс' : 'класс'}`; btn.classList.add('class-btn'); btn.onclick = () => { document.querySelectorAll('#classButtons .class-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); showSchedule(`${i}-класс`); }; container.appendChild(btn); }
+    const firstBtn = container.querySelector('.class-btn'); if(firstBtn) { firstBtn.classList.add('active'); showSchedule('1-класс'); }
+}
+initScheduleButtons();
+
+// ==================== PAGE NAVIGATION ====================
+const pages = { home: document.getElementById('homePage'), about: document.getElementById('aboutPage'), achievements: document.getElementById('achievementsPage'), teachers: document.getElementById('teachersPage'), clubs: document.getElementById('clubsPage'), schedule: document.getElementById('schedulePage'), "best-students": document.getElementById('bestStudentsPage'), admission: document.getElementById('admissionPage'), "teacher-cabinet": document.getElementById('teacherCabinetPage'), admin: document.getElementById('adminPage') };
+function showPage(pageId) { Object.values(pages).forEach(page => page.classList.remove('active-page')); if(pages[pageId]) pages[pageId].classList.add('active-page'); document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('data-page') === pageId)); closeNav(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.getAttribute('data-page')); }); });
+
+// ==================== TEACHER CABINET LOGIC ====================
+function checkTeacherLogin() {
+    const email = document.getElementById('teacherEmail').value.trim(); const pass = document.getElementById('teacherPass').value.trim();
+    const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); const teacher = teachers.find(t => t.email === email && t.password === pass);
+    if (teacher) { document.getElementById('teacherLoginForm').style.display = 'none'; document.getElementById('teacherDashboard').style.display = 'block'; renderTeacherDashboard(teacher); } 
+    else { alert(currentLang === 'ky' ? '❌ Туура эмес email же пароль!' : '❌ Неверный email или пароль!'); }
+}
+
+function renderTeacherDashboard(teacher) {
+    const isKy = currentLang === 'ky';
+    const labels = { subject: isKy ? translations.ky.dashboard_subject : translations.ru.dashboard_subject, classes: isKy ? translations.ky.dashboard_classes : translations.ru.dashboard_classes, hours: isKy ? translations.ky.dashboard_hours : translations.ru.dashboard_hours, plans: isKy ? translations.ky.dashboard_plans : translations.ru.dashboard_plans };
+    const classesList = teacher.classes ? teacher.classes.map(c => `<li><i class="fas fa-users"></i> ${c}</li>`).join('') : `<li>${isKy ? 'Маалымат жок' : 'Нет данных'}</li>`;
+    const plansList = teacher.plans ? teacher.plans.map(p => `<li><i class="fas fa-book-open"></i> ${p}</li>`).join('') : `<li>${isKy ? 'Маалымат жок' : 'Нет данных'}</li>`;
+    const html = `
+    <div class="dashboard-card" style="text-align:center; border-top: 4px solid var(--accent);"><img src="${teacher.img}" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:1rem; border: 3px solid var(--primary);" onerror="this.src='https://via.placeholder.com/120'"><h2 style="color:var(--primary); margin-bottom:0.5rem;">${teacher.name}</h2><span class="subject-badge" style="font-size:1.1rem; padding:0.5rem 1.5rem;">${teacher.subject}</span></div>
+    <div class="dashboard-card"><h3><i class="fas fa-chalkboard-teacher"></i> ${labels.subject}</h3><p style="font-size:1.2rem; font-weight:bold; color:var(--text);">${teacher.subject}</p><p style="margin-top:1rem; color:#666;"><i class="fas fa-clock"></i> ${labels.hours}: <strong>${teacher.hours || '—'} ${isKy ? 'саат' : 'часов'}</strong></p></div>
+    <div class="dashboard-card"><h3><i class="fas fa-users"></i> ${labels.classes}</h3><ul>${classesList}</ul></div>
+    <div class="dashboard-card"><h3><i class="fas fa-clipboard-list"></i> ${labels.plans}</h3><ul>${plansList}</ul></div>
+    <div class="dashboard-card" style="grid-column: 1 / -1; text-align:center; background: linear-gradient(135deg, var(--primary), var(--dark)); color:white;"><h3 style="color:white; justify-content:center;"><i class="fas fa-video"></i> ${isKy ? 'Онлайн сабак өтүү' : 'Провести онлайн-урок'}</h3><p style="margin:1rem 0;">${isKy ? 'Zoom же Google Meet шилтемесин коюп, сабакты баштаңыз' : 'Вставьте ссылку на Zoom или Google Meet и начните урок'}</p><div class="input-group" style="max-width:500px; margin:0 auto;"><input type="text" placeholder="https://zoom.us/j/..." style="background:white; color:#333; border:none; padding:0.8rem; border-radius:10px; width:100%;"></div><button class="btn-submit" style="max-width:250px; margin-top:1rem; background:var(--accent); color:var(--dark); font-weight:bold;"><i class="fas fa-play-circle"></i> ${isKy ? 'Сабакты баштоо' : 'Начать урок'}</button></div>
+    <div class="dashboard-card" style="grid-column: 1 / -1;"><h3><i class="fas fa-key"></i> ${isKy ? 'Паролду өзгөртүү' : 'Сменить пароль'}</h3><div class="form-row"><div class="input-group"><label>${isKy ? 'Эски пароль' : 'Старый пароль'}</label><input type="password" id="oldPass"></div><div class="input-group"><label>${isKy ? 'Жаңы пароль' : 'Новый пароль'}</label><input type="password" id="newPass"></div></div><button class="btn-submit btn-success" style="max-width:250px;" onclick="changeTeacherPassword(${teacher.id})"><i class="fas fa-save"></i> ${isKy ? 'Паролду сактоо' : 'Сохранить пароль'}</button></div>`;
+    document.getElementById('dashboardContent').innerHTML = html;
+}
+
+function changeTeacherPassword(teacherId) {
+    const oldPass = document.getElementById('oldPass').value; const newPass = document.getElementById('newPass').value;
+    const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); const teacher = teachers.find(t => t.id === teacherId);
+    if(teacher.password !== oldPass) { alert(currentLang === 'ky' ? '❌ Эски пароль туура эмес!' : '❌ Неверный старый пароль!'); return; }
+    if(!newPass || newPass.length < 3) { alert(currentLang === 'ky' ? '❌ Жаңы пароль өтө кыска!' : '❌ Новый пароль слишком короткий!'); return; }
+    teacher.password = newPass; localStorage.setItem('school_teachers', JSON.stringify(teachers));
+    alert(currentLang === 'ky' ? '✅ Парол ийгиликтүү өзгөртүлдү!' : '✅ Пароль успешно изменён!');
+    document.getElementById('oldPass').value = ''; document.getElementById('newPass').value = '';
+}
+
+function teacherLogout() { document.getElementById('teacherLoginForm').style.display = 'block'; document.getElementById('teacherDashboard').style.display = 'none'; document.getElementById('teacherEmail').value = ''; document.getElementById('teacherPass').value = ''; }
+
+// ==================== ADMISSION FORM ====================
+document.getElementById('admissionForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = { name: document.getElementById('fullName').value, pin: document.getElementById('studentPin').value, class: document.getElementById('classSelect').value, familyStatus: document.getElementById('familyStatus').value, phone: document.getElementById('phone').value, email: document.getElementById('email').value, address: document.getElementById('address').value, additionalInfo: document.getElementById('additionalInfo').value, date: new Date().toLocaleString(currentLang === 'ky' ? 'ky-KG' : 'ru-RU') };
+    const photoInput = document.getElementById('studentPhoto'); if(photoInput.files[0]) data.photoName = photoInput.files[0].name;
+    const submissions = JSON.parse(localStorage.getItem('school_submissions') || '[]'); submissions.push(data); localStorage.setItem('school_submissions', JSON.stringify(submissions));
+    const phoneNumber = '996777002772'; const prefix = currentLang === 'ky' ? '📍 ЖАҢЫ АРЫЗ 📍' : '📍 НОВАЯ ЗАЯВКА 📍';
+    const labels = currentLang === 'ky' ? { name: 'Аты-жөнү', pin: 'PIN', class: 'Классы', family: 'Үй-бүлө', phone: 'Телефон', email: 'Email', address: 'Дарек' } : { name: 'ФИО', pin: 'PIN', class: 'Класс', family: 'Семья', phone: 'Телефон', email: 'Email', address: 'Адрес' };
+    const message = `${prefix}\n👤 ${labels.name}: ${data.name}\n🆔 ${labels.pin}: ${data.pin}\n📚 ${labels.class}: ${data.class}\n👨‍👩‍👦 ${labels.family}: ${data.familyStatus}\n📞 ${labels.phone}: ${data.phone}\n📧 ${labels.email}: ${data.email || (currentLang === 'ky' ? 'Жок' : 'Нет')}\n🏠 ${labels.address}: ${data.address || (currentLang === 'ky' ? 'Жок' : 'Нет')}\n🏫 ${currentLang === 'ky' ? 'А. Акматов атындагы №9 мектепке кабыл алуу үчүн кайрылды.' : 'Обратился для приёма в школу №9 им. А. Акматова.'}`;
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    alert(currentLang === 'ky' ? `✅ Арыз ийгиликтүү жөнөтүлдү!\n📱 WhatsApp ачылат...\nАрыздын нускасы админкада сакталды.` : `✅ Заявка успешно отправлена!\n📱 Открывается WhatsApp...\nКопия заявки сохранена в админке.`);
+    e.target.reset();
+});
+
+// ==================== ADMIN FUNCTIONS ====================
+function checkAdminLogin() {
+    const u = document.getElementById('adminUser').value.trim(); const p = document.getElementById('adminPass').value.trim();
+    if(u === 'admin' && p === '1234') { document.getElementById('adminLogin').style.display = 'none'; document.getElementById('adminContent').style.display = 'block'; loadMessages(); loadAdminTeachers(); loadAdminStudents(); loadDocuments(); loadAdminSchedule(); } 
+    else { alert(currentLang === 'ky' ? '❌ Туура эмес логин же пароль!' : '❌ Неверный логин или пароль!'); }
+}
+
+function switchAdminTab(tab) {
+    document.getElementById('adminMessages').style.display = tab === 'messages' ? 'block' : 'none';
+    document.getElementById('adminTeachers').style.display = tab === 'teachers' ? 'block' : 'none';
+    document.getElementById('adminStudents').style.display = tab === 'students' ? 'block' : 'none';
+    document.getElementById('adminSchedule').style.display = tab === 'schedule-admin' ? 'block' : 'none';
+    document.getElementById('adminDocs').style.display = tab === 'docs' ? 'block' : 'none';
+    document.getElementById('adminSettings').style.display = tab === 'settings' ? 'block' : 'none';
+    document.querySelectorAll('#adminPage .class-btn').forEach((b, i) => {
+        let isActive = false;
+        if(tab === 'messages' && i===0) isActive = true; if(tab === 'teachers' && i===1) isActive = true; if(tab === 'students' && i===2) isActive = true;
+        if(tab === 'schedule-admin' && i===3) isActive = true; if(tab === 'docs' && i===4) isActive = true; if(tab === 'settings' && i===5) isActive = true;
+        b.classList.toggle('active', isActive);
+    });
+    if(tab === 'settings') loadSiteSettingsForm();
+}
+
+function loadMessages() {
+    const data = JSON.parse(localStorage.getItem('school_submissions') || '[]'); const tbody = document.getElementById('messagesTableBody'); tbody.innerHTML = '';
+    if(data.length === 0) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1rem;">${currentLang === 'ky' ? 'Арыздар жок' : 'Заявок нет'}</td></tr>`; return; }
+    data.reverse().forEach((msg, idx) => { const realIdx = data.length - 1 - idx; tbody.innerHTML += `<tr><td>${msg.date}</td><td>${msg.name}</td><td>${msg.pin}</td><td>${msg.class}</td><td>${msg.familyStatus}</td><td>${msg.phone}</td><td><button onclick="deleteMessage(${realIdx})" class="admin-action-btn btn-delete">${currentLang === 'ky' ? 'Өчүрүү' : 'Удалить'}</button></td></tr>`; });
+}
+function deleteMessage(idx) { const data = JSON.parse(localStorage.getItem('school_submissions') || '[]'); data.splice(idx, 1); localStorage.setItem('school_submissions', JSON.stringify(data)); loadMessages(); }
+function clearMessages() { if(confirm(currentLang === 'ky' ? 'Бардык арыздар өчүрүлөт. Улантасызбы?' : 'Все заявки будут удалены. Продолжить?')) { localStorage.removeItem('school_submissions'); loadMessages(); } }
+
+function loadAdminTeachers() {
+    const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); const tbody = document.getElementById('adminTeachersTableBody'); tbody.innerHTML = '';
+    const btnEdit = currentLang === 'ky' ? 'Оңдоо' : 'Редакт.'; const btnDel = currentLang === 'ky' ? 'Өчүрүү' : 'Удалить';
+    teachers.forEach((t, idx) => { tbody.innerHTML += `<tr><td><img src="${t.img}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.src='https://via.placeholder.com/40'"></td><td>${t.name}</td><td>${t.subject}</td><td><button onclick="editTeacher(${idx})" class="admin-action-btn btn-edit">${btnEdit}</button><button onclick="deleteTeacher(${idx})" class="admin-action-btn btn-delete">${btnDel}</button></td></tr>`; });
+}
+
+function saveTeacher() {
+    const id = document.getElementById('editTeacherId').value; const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]');
+    const newTeacher = { id: id ? parseInt(id) : Date.now(), name: document.getElementById('tName').value, subject: document.getElementById('tSubject').value, img: document.getElementById('tImg').value || 'https://via.placeholder.com/300x400', experience: document.getElementById('tExp').value, education: document.getElementById('tEdu').value, phone: document.getElementById('tPhone').value, category: document.getElementById('tCat').value, achievements: document.getElementById('tAch').value, email: document.getElementById('tEmail').value, password: document.getElementById('tPass').value || "1234", classes: [], hours: 0, plans: [] };
+    if(!newTeacher.name || !newTeacher.subject) { alert(currentLang === 'ky' ? 'Аты-жөнү жана предмет милдеттүү!' : 'ФИО и предмет обязательны!'); return; }
+    if(id) { const index = teachers.findIndex(t => t.id == id); if(index !== -1) { newTeacher.password = teachers[index].password || newTeacher.password; newTeacher.classes = teachers[index].classes; newTeacher.hours = teachers[index].hours; newTeacher.plans = teachers[index].plans; teachers[index] = newTeacher; } } 
+    else { teachers.push(newTeacher); }
+    localStorage.setItem('school_teachers', JSON.stringify(teachers)); clearTeacherForm(); loadAdminTeachers(); renderTeachers(); alert(currentLang === 'ky' ? 'Мугалим сакталды!' : 'Учитель сохранён!');
+}
+
+function editTeacher(idx) {
+    const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); const t = teachers[idx];
+    document.getElementById('editTeacherId').value = t.id; document.getElementById('tName').value = t.name; document.getElementById('tSubject').value = t.subject; document.getElementById('tImg').value = t.img; document.getElementById('tExp').value = t.experience; document.getElementById('tEdu').value = t.education; document.getElementById('tPhone').value = t.phone; document.getElementById('tCat').value = t.category; document.getElementById('tAch').value = t.achievements; document.getElementById('tEmail').value = t.email; document.getElementById('tPass').value = t.password || '1234';
+}
+function deleteTeacher(idx) { if(confirm(currentLang === 'ky' ? 'Мугалимди өчүрөсүзбү?' : 'Удалить учителя?')) { const teachers = JSON.parse(localStorage.getItem('school_teachers') || '[]'); teachers.splice(idx, 1); localStorage.setItem('school_teachers', JSON.stringify(teachers)); loadAdminTeachers(); renderTeachers(); } }
+function clearTeacherForm() { document.getElementById('editTeacherId').value = ''; ['tName','tSubject','tImg','tExp','tEdu','tPhone','tCat','tAch','tEmail','tPass'].forEach(id => document.getElementById(id).value = ''); }
+
+function loadAdminStudents() {
+    const students = JSON.parse(localStorage.getItem('school_students') || '[]'); const tbody = document.getElementById('adminStudentsTableBody'); tbody.innerHTML = '';
+    const btnEdit = currentLang === 'ky' ? 'Оңдоо' : 'Редакт.'; const btnDel = currentLang === 'ky' ? 'Өчүрүү' : 'Удалить';
+    students.forEach((s, idx) => { tbody.innerHTML += `<tr><td><img src="${s.img}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.src='https://via.placeholder.com/40'"></td><td>${s.name}</td><td>${s.class}</td><td><button onclick="editStudent(${idx})" class="admin-action-btn btn-edit">${btnEdit}</button><button onclick="deleteStudent(${idx})" class="admin-action-btn btn-delete">${btnDel}</button></td></tr>`; });
+}
+function saveStudent() {
+    const id = document.getElementById('editStudentId').value; const students = JSON.parse(localStorage.getItem('school_students') || '[]');
+    const newStudent = { id: id ? parseInt(id) : Date.now(), name: document.getElementById('sName').value, class: document.getElementById('sClass').value, achievement: document.getElementById('sAch').value, img: document.getElementById('sImg').value || 'https://via.placeholder.com/300x400' };
+    if(!newStudent.name) { alert(currentLang === 'ky' ? 'Аты-жөнү милдеттүү!' : 'ФИО обязательно!'); return; }
+    if(id) { const index = students.findIndex(s => s.id == id); if(index !== -1) students[index] = newStudent; } else { students.push(newStudent); }
+    localStorage.setItem('school_students', JSON.stringify(students)); clearStudentForm(); loadAdminStudents(); renderBestStudents(); alert(currentLang === 'ky' ? 'Окуучу сакталды!' : 'Ученик сохранён!');
+}
+function editStudent(idx) { const students = JSON.parse(localStorage.getItem('school_students') || '[]'); const s = students[idx]; document.getElementById('editStudentId').value = s.id; document.getElementById('sName').value = s.name; document.getElementById('sClass').value = s.class; document.getElementById('sAch').value = s.achievement; document.getElementById('sImg').value = s.img; }
+function deleteStudent(idx) { if(confirm(currentLang === 'ky' ? 'Окуучуну өчүрөсүзбү?' : 'Удалить ученика?')) { const students = JSON.parse(localStorage.getItem('school_students') || '[]'); students.splice(idx, 1); localStorage.setItem('school_students', JSON.stringify(students)); loadAdminStudents(); renderBestStudents(); } }
+function clearStudentForm() { document.getElementById('editStudentId').value = ''; ['sName','sClass','sAch','sImg'].forEach(id => document.getElementById(id).value = ''); }
+
+function loadAdminSchedule() {
+    const className = document.getElementById('adminClassSelect').value; const schedules = JSON.parse(localStorage.getItem('school_schedules') || '{}'); const data = schedules[className] || {};
+    const editor = document.getElementById('adminScheduleEditor'); const daysKy = ["Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума"]; const days = currentLang === 'ky' ? daysKy : ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
+    let html = '<table class="schedule-table-modern"><thead><tr><th>' + (currentLang === 'ky' ? 'Сабак №' : 'Урок №') + '</th>'; days.forEach(d => html += `<th>${d}</th>`); html += '</tr></thead><tbody>';
+    for(let i=0; i<8; i++) { html += `<tr><td>${i+1}</td>`; days.forEach((day, idx) => { const dayKy = daysKy[idx]; let val = data[dayKy] && data[dayKy][i] ? data[dayKy][i] : ''; if(val === "—") val = ''; html += `<td><input type="text" class="sched-input" data-day="${dayKy}" data-idx="${i}" value="${val}" style="width:100%;padding:5px;border:1px solid #ddd;"></td>`; }); html += '</tr>'; }
+    html += '</tbody></table>'; editor.innerHTML = html;
+}
+function saveAdminSchedule() {
+    const className = document.getElementById('adminClassSelect').value; const inputs = document.querySelectorAll('.sched-input'); const schedules = JSON.parse(localStorage.getItem('school_schedules') || '{}'); if(!schedules[className]) schedules[className] = {};
+    inputs.forEach(input => { const day = input.getAttribute('data-day'); const idx = input.getAttribute('data-idx'); if(!schedules[className][day]) schedules[className][day] = []; let val = input.value.trim(); if(val === '') val = '—'; schedules[className][day][idx] = val; });
+    localStorage.setItem('school_schedules', JSON.stringify(schedules)); alert(currentLang === 'ky' ? 'Расписание сакталды!' : 'Расписание сохранено!'); showSchedule(className);
+}
+
+function uploadDocument() {
+    const fileInput = document.getElementById('docFileInput'); const nameInput = document.getElementById('docNameInput');
+    if(!fileInput.files[0]) return alert(currentLang === 'ky' ? '📄 Файл тандаңыз!' : '📄 Выберите файл!');
+    const file = fileInput.files[0]; const reader = new FileReader();
+    reader.onload = function(e) {
+        const docs = JSON.parse(localStorage.getItem('school_docs') || '[]'); docs.push({ id: Date.now(), name: nameInput.value.trim() || file.name, type: file.type || 'application/octet-stream', size: (file.size / 1024).toFixed(1) + ' KB', date: new Date().toLocaleDateString(currentLang === 'ky' ? 'ky-KG' : 'ru-RU'), data: e.target.result });
+        try { localStorage.setItem('school_docs', JSON.stringify(docs)); loadDocuments(); fileInput.value = ''; nameInput.value = ''; alert(currentLang === 'ky' ? '✅ Документ ийгиликтүү жүктөлдү!' : '✅ Документ успешно загружен!'); } 
+        catch(err) { alert(currentLang === 'ky' ? '⚠️ Храналище толду!' : '⚠️ Хранилище заполнено!'); }
+    };
+    reader.readAsDataURL(file);
+}
+function loadDocuments() {
+    const data = JSON.parse(localStorage.getItem('school_docs') || '[]'); const tbody = document.getElementById('docsTableBody'); tbody.innerHTML = '';
+    if(data.length === 0) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1rem;">${currentLang === 'ky' ? 'Документтер жок' : 'Документов нет'}</td></tr>`; return; }
+    const btnDownload = currentLang === 'ky' ? '📥 Жүктөө' : '📥 Скачать'; const btnDelete = currentLang === 'ky' ? '🗑️ Өчүрүү' : '🗑️ Удалить';
+    data.forEach((doc, idx) => { const ext = doc.name.split('.').pop().toUpperCase() || 'ФАЙЛ'; tbody.innerHTML += `<tr><td>${idx + 1}</td><td>${doc.name}</td><td>${ext}</td><td>${doc.size}</td><td>${doc.date}</td><td><a href="${doc.data}" download="${doc.name}" class="admin-action-btn btn-success" style="text-decoration:none;">${btnDownload}</a><button onclick="deleteDoc(${idx})" class="admin-action-btn btn-delete">${btnDelete}</button></td></tr>`; });
+}
+function deleteDoc(idx) { if(confirm(currentLang === 'ky' ? 'Бул документти өчүрөсүзбү?' : 'Удалить этот документ?')) { const data = JSON.parse(localStorage.getItem('school_docs') || '[]'); data.splice(idx, 1); localStorage.setItem('school_docs', JSON.stringify(data)); loadDocuments(); } }
+
+// ==================== SITE SETTINGS (ЖАҢЫ КОШУЛДУ) ====================
+function saveSiteSettings() {
+    const settings = {
+        primary: document.getElementById('setColorPrimary').value, accent: document.getElementById('setColorAccent').value, dark: document.getElementById('setColorDark').value, bodyBg: document.getElementById('setColorBodyBg').value,
+        schoolName: document.getElementById('setSchoolName').value, heroTitle: document.getElementById('setHeroTitle').value, heroSubtitle: document.getElementById('setHeroSubtitle').value,
+        phone: document.getElementById('setPhone').value, address: document.getElementById('setAddress').value
+    };
+    localStorage.setItem('school_settings', JSON.stringify(settings)); applySiteSettings();
+    alert(currentLang === 'ky' ? '✅ Сайттын жаңылоолору сакталды!' : '✅ Настройки сайта сохранены!');
+}
+
+function applySiteSettings() {
+    const settings = JSON.parse(localStorage.getItem('school_settings') || '{}');
+    if(settings.primary) document.documentElement.style.setProperty('--primary', settings.primary);
+    if(settings.accent) document.documentElement.style.setProperty('--accent', settings.accent);
+    if(settings.dark) document.documentElement.style.setProperty('--dark', settings.dark);
+    if(settings.bodyBg) document.documentElement.style.setProperty('--body-bg', settings.bodyBg);
+    
+    if(settings.schoolName) document.querySelectorAll('[data-i18n="school_name"]').forEach(el => el.textContent = settings.schoolName);
+    if(settings.heroTitle) document.querySelectorAll('[data-i18n="hero_title"]').forEach(el => el.textContent = settings.heroTitle);
+    if(settings.heroSubtitle) document.querySelectorAll('[data-i18n="hero_subtitle"]').forEach(el => el.textContent = settings.heroSubtitle);
+    
+    if(settings.phone) {
+        document.querySelectorAll('.footer-section p').forEach(p => {
+            if(p.querySelector('.fa-phone')) p.innerHTML = `<i class="fas fa-phone"></i> ${settings.phone}`;
+            if(p.querySelector('.fa-whatsapp')) p.innerHTML = `<i class="fab fa-whatsapp"></i> WhatsApp: ${settings.phone}`;
+        });
+    }
+    if(settings.address) {
+        document.querySelectorAll('.footer-section p').forEach(p => {
+            if(p.querySelector('[data-i18n="footer_street"]')) p.textContent = settings.address;
+        });
+    }
+}
+
+function loadSiteSettingsForm() {
+    const settings = JSON.parse(localStorage.getItem('school_settings') || '{}');
+    if(settings.primary) document.getElementById('setColorPrimary').value = settings.primary;
+    if(settings.accent) document.getElementById('setColorAccent').value = settings.accent;
+    if(settings.dark) document.getElementById('setColorDark').value = settings.dark;
+    if(settings.bodyBg) document.getElementById('setColorBodyBg').value = settings.bodyBg;
+    if(settings.schoolName) document.getElementById('setSchoolName').value = settings.schoolName;
+    if(settings.heroTitle) document.getElementById('setHeroTitle').value = settings.heroTitle;
+    if(settings.heroSubtitle) document.getElementById('setHeroSubtitle').value = settings.heroSubtitle;
+    if(settings.phone) document.getElementById('setPhone').value = settings.phone;
+    if(settings.address) document.getElementById('setAddress').value = settings.address;
+}
+
+function resetSiteSettings() {
+    if(confirm(currentLang === 'ky' ? 'Баардык настройкалар өчүрүлөт. Улантасызбы?' : 'Все настройки будут сброшены. Продолжить?')) {
+        localStorage.removeItem('school_settings'); location.reload();
+    }
+}
+
+// ==================== INIT ====================
+initSlider();
+applySiteSettings(); // Сайттын түстөрүн жана тексттерин колдонуу
+</script>
+</body>
+</html>
